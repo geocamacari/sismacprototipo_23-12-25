@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 3 - Áreas Protegidas e Biodiversidade | SISMAC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-globe-americas"></i> SISMAC</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mapa.html">Mapa Interativo</a></li>
+                    <li class="nav-item"><a class="btn btn-primary-custom ms-2" href="login.html">Área Restrita</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+                    <li class="breadcrumb-item active">Módulo 3</li>
+                </ol>
+            </nav>
+            <h1><i class="bi bi-tree"></i> Módulo 3: Áreas Protegidas e Biodiversidade</h1>
+            <p class="lead">Gestão de áreas protegidas, biodiversidade e arborização urbana</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="sidebar-nav">
+                    <h5 class="mb-3">Navegação</h5>
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="#visao-geral">Visão Geral</a>
+                        <a class="nav-link" href="#areas-protegidas">Áreas Protegidas</a>
+                        <a class="nav-link" href="#biodiversidade">Biodiversidade</a>
+                        <a class="nav-link" href="#areas-verdes">Áreas Verdes</a>
+                        <a class="nav-link" href="#arborizacao">Arborização Urbana</a>
+                        <a class="nav-link" href="#areas-prioritarias">Áreas Prioritárias</a>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <section id="visao-geral" class="mb-5">
+                    <h2 class="section-title">Visão Geral</h2>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-value">15</div>
+                                <div class="stat-label">Áreas Protegidas</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-value">2.450</div>
+                                <div class="stat-label">Hectares Conservados</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-value">340</div>
+                                <div class="stat-label">Espécies Catalogadas</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-value">120</div>
+                                <div class="stat-label">Áreas Verdes Urbanas</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <p>O Módulo de Áreas Protegidas e Biodiversidade gerencia a conservação do patrimônio natural do município, incluindo unidades de conservação, áreas de preservação permanente, biodiversidade e arborização urbana.</p>
+                    </div>
+                </section>
+
+                <section id="areas-protegidas" class="mb-5">
+                    <h2 class="section-title">Áreas Protegidas</h2>
+
+                    <div class="accordion mb-4" id="tiposAreasProtegidas">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#app">
+                                    <i class="bi bi-shield-check me-2"></i> APP - Áreas de Preservação Permanente
+                                </button>
+                            </h2>
+                            <div id="app" class="accordion-collapse collapse show" data-bs-parent="#tiposAreasProtegidas">
+                                <div class="accordion-body">
+                                    <p><strong>Total:</strong> 8 áreas | <strong>Área:</strong> 450 hectares</p>
+                                    <ul class="feature-list">
+                                        <li>Margens de rios e córregos</li>
+                                        <li>Nascentes e olhos d'água</li>
+                                        <li>Topos de morros</li>
+                                        <li>Encostas com declividade superior a 45°</li>
+                                    </ul>
+                                    <a href="mapa.html" class="btn btn-secondary-custom">Ver no Mapa</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#uc">
+                                    <i class="bi bi-tree-fill me-2"></i> Unidades de Conservação
+                                </button>
+                            </h2>
+                            <div id="uc" class="accordion-collapse collapse" data-bs-parent="#tiposAreasProtegidas">
+                                <div class="accordion-body">
+                                    <h6>APA - Área de Proteção Ambiental</h6>
+                                    <p>3 unidades | 1.200 hectares</p>
+
+                                    <h6 class="mt-3">Parques Municipais</h6>
+                                    <p>2 parques | 500 hectares</p>
+
+                                    <h6 class="mt-3">RPPN - Reserva Particular do Patrimônio Natural</h6>
+                                    <p>2 reservas | 300 hectares</p>
+
+                                    <a href="mapa.html" class="btn btn-secondary-custom">Ver no Mapa</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#savam">
+                                    <i class="bi bi-geo-alt-fill me-2"></i> SAVAM - Sistema de Áreas Verdes e Arborização
+                                </button>
+                            </h2>
+                            <div id="savam" class="accordion-collapse collapse" data-bs-parent="#tiposAreasProtegidas">
+                                <div class="accordion-body">
+                                    <p>Sistema integrado de áreas verdes e arborização municipal.</p>
+                                    <ul class="feature-list">
+                                        <li>Praças e jardins</li>
+                                        <li>Parques urbanos</li>
+                                        <li>Canteiros centrais arborizados</li>
+                                        <li>Áreas verdes de loteamentos</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>Dados Cadastrados para Áreas Protegidas</h4>
+                        <ul class="feature-list">
+                            <li>Limites vetoriais georreferenciados</li>
+                            <li>Dispositivo legal de criação</li>
+                            <li>Categoria de manejo</li>
+                            <li>Área total (hectares)</li>
+                            <li>Status de conservação</li>
+                            <li>Plano de manejo (quando aplicável)</li>
+                            <li>Fotografias e documentos anexos</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="biodiversidade" class="mb-5">
+                    <h2 class="section-title">Biodiversidade</h2>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5><i class="bi bi-flower1 text-success"></i> Flora</h5>
+                                    <p><strong>Espécies catalogadas:</strong> 210</p>
+                                    <ul class="feature-list">
+                                        <li>Espécies nativas: 180</li>
+                                        <li>Espécies endêmicas: 25</li>
+                                        <li>Espécies ameaçadas: 12</li>
+                                        <li>Espécies exóticas: 30</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5><i class="bi bi-bug text-warning"></i> Fauna</h5>
+                                    <p><strong>Espécies catalogadas:</strong> 130</p>
+                                    <ul class="feature-list">
+                                        <li>Aves: 85 espécies</li>
+                                        <li>Mamíferos: 28 espécies</li>
+                                        <li>Répteis: 12 espécies</li>
+                                        <li>Anfíbios: 5 espécies</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>Espécies Ameaçadas - Monitoramento Especial</h4>
+                        <div class="table-responsive">
+                            <table class="table table-custom">
+                                <thead>
+                                    <tr>
+                                        <th>Espécie</th>
+                                        <th>Grupo</th>
+                                        <th>Status</th>
+                                        <th>População Estimada</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Jacarandá-da-Bahia</td>
+                                        <td>Flora</td>
+                                        <td><span class="badge bg-danger">Criticamente Ameaçada</span></td>
+                                        <td>15 indivíduos</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Mico-leão-dourado</td>
+                                        <td>Fauna (Mamífero)</td>
+                                        <td><span class="badge bg-warning">Em Perigo</span></td>
+                                        <td>8 indivíduos</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Orquídea-negra</td>
+                                        <td>Flora</td>
+                                        <td><span class="badge bg-warning">Em Perigo</span></td>
+                                        <td>32 indivíduos</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="areas-verdes" class="mb-5">
+                    <h2 class="section-title">Áreas Verdes de Parcelamentos</h2>
+
+                    <div class="info-card">
+                        <p>Gestão de áreas verdes oriundas de parcelamentos do solo urbano.</p>
+
+                        <h4 class="mt-4">Dados Registrados</h4>
+                        <ul class="feature-list">
+                            <li>Vinculação ao processo de parcelamento</li>
+                            <li>Localização georreferenciada</li>
+                            <li>Área total (m²)</li>
+                            <li>Tipo de área verde (praça, parque, canteiro)</li>
+                            <li>Status (Projetada, Implantada, Regularizada)</li>
+                            <li>Projeto paisagístico</li>
+                            <li>Termo de doação</li>
+                        </ul>
+
+                        <h4 class="mt-4">Estatísticas</h4>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <h3 class="text-primary">120</h3>
+                                    <p class="mb-0">Áreas cadastradas</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <h3 class="text-success">85</h3>
+                                    <p class="mb-0">Áreas implantadas</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <h3 class="text-warning">35</h3>
+                                    <p class="mb-0">Em implantação</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="arborizacao" class="mb-5">
+                    <h2 class="section-title">Arborização Urbana</h2>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <div class="stat-card">
+                                <i class="bi bi-tree" style="font-size: 3rem; color: var(--secondary-color);"></i>
+                                <div class="stat-value">12.500</div>
+                                <div class="stat-label">Árvores Cadastradas</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="stat-card">
+                                <i class="bi bi-graph-up-arrow" style="font-size: 3rem; color: var(--secondary-color);"></i>
+                                <div class="stat-value">45 m²</div>
+                                <div class="stat-label">Área Verde por Habitante</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>Inventário de Arborização</h4>
+                        <p>Cada árvore cadastrada possui:</p>
+                        <ul class="feature-list">
+                            <li>Localização GPS (coordenadas)</li>
+                            <li>Espécie botânica</li>
+                            <li>DAP (Diâmetro à Altura do Peito)</li>
+                            <li>Altura estimada</li>
+                            <li>Estado fitossanitário</li>
+                            <li>Necessidade de poda ou tratamento</li>
+                            <li>Fotografia georeferenciada</li>
+                        </ul>
+
+                        <h4 class="mt-4">Indicadores</h4>
+                        <div class="progress mb-2" style="height: 30px;">
+                            <div class="progress-bar bg-success" style="width: 85%">
+                                <strong>85% - Árvores Saudáveis</strong>
+                            </div>
+                        </div>
+                        <div class="progress mb-2" style="height: 30px;">
+                            <div class="progress-bar bg-warning" style="width: 12%">
+                                <strong>12% - Requerem Poda</strong>
+                            </div>
+                        </div>
+                        <div class="progress" style="height: 30px;">
+                            <div class="progress-bar bg-danger" style="width: 3%">
+                                <strong>3% - Risco de Queda</strong>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="areas-prioritarias" class="mb-5">
+                    <h2 class="section-title">Áreas Prioritárias para Conservação</h2>
+
+                    <div class="info-card">
+                        <p>Identificação e classificação de áreas prioritárias para conservação da biodiversidade baseada em análise multicritério.</p>
+
+                        <h4 class="mt-4">Critérios de Priorização</h4>
+                        <ul class="feature-list">
+                            <li>Presença de espécies ameaçadas</li>
+                            <li>Riqueza de espécies</li>
+                            <li>Conectividade com outras áreas protegidas</li>
+                            <li>Estado de conservação</li>
+                            <li>Pressões antrópicas</li>
+                            <li>Importância para serviços ecossistêmicos</li>
+                        </ul>
+
+                        <h4 class="mt-4">Classificação</h4>
+                        <div class="row g-3 mt-3">
+                            <div class="col-md-4">
+                                <div class="card text-white bg-danger">
+                                    <div class="card-body text-center">
+                                        <h5>Prioridade Extremamente Alta</h5>
+                                        <p class="h2 mb-0">3 áreas</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card text-white bg-warning">
+                                    <div class="card-body text-center">
+                                        <h5>Prioridade Alta</h5>
+                                        <p class="h2 mb-0">8 áreas</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card text-white bg-info">
+                                    <div class="card-body text-center">
+                                        <h5>Prioridade Média</h5>
+                                        <p class="h2 mb-0">12 áreas</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <a href="mapa.html" class="btn btn-primary-custom">Ver Mapa de Prioridades</a>
+                            <a href="login.html" class="btn btn-secondary-custom">Acessar Estudos Completos</a>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="bi bi-globe-americas"></i> SISMAC</h5>
+                    <p>Sistema Municipal de Monitoramento Ambiental de Camaçari</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Links Rápidos</h5>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="transparencia.html">Transparência</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contato</h5>
+                    <ul>
+                        <li><i class="bi bi-envelope"></i> contato@sismac.gov.br</li>
+                    </ul>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.3);">
+            <div class="text-center">
+                <p>&copy; 2025 SISMAC - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

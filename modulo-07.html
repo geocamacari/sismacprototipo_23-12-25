@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 7 - Fiscalização Ambiental | SISMAC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-globe-americas"></i> SISMAC</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mapa.html">Mapa Interativo</a></li>
+                    <li class="nav-item"><a class="btn btn-primary-custom ms-2" href="login.html">Área Restrita</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+                    <li class="breadcrumb-item active">Módulo 7</li>
+                </ol>
+            </nav>
+            <h1><i class="bi bi-shield-check"></i> Módulo 7: Fiscalização Ambiental</h1>
+            <p class="lead">Gestão de fiscalizações, autos de infração e ocorrências ambientais</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="sidebar-nav">
+                    <h5 class="mb-3">Navegação</h5>
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="#visao-geral">Visão Geral</a>
+                        <a class="nav-link" href="#fiscalizacoes">Fiscalizações</a>
+                        <a class="nav-link" href="#autos">Autos de Infração</a>
+                        <a class="nav-link" href="#termos">Termos de Compromisso</a>
+                        <a class="nav-link" href="#denuncias">Denúncias</a>
+                        <a class="nav-link" href="#dashboard">Dashboard</a>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <section id="visao-geral" class="mb-5">
+                    <h2 class="section-title">Visão Geral</h2>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-value">156</div>
+                                <div class="stat-label">Fiscalizações (2024)</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-value">42</div>
+                                <div class="stat-label">Autos de Infração</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-value">28</div>
+                                <div class="stat-label">Termos de Compromisso</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-value">89</div>
+                                <div class="stat-label">Denúncias Recebidas</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <p>O Módulo de Fiscalização Ambiental gerencia todas as atividades de fiscalização, aplicação de penalidades e acompanhamento de regularizações ambientais no município.</p>
+
+                        <h4 class="mt-4">Principais Funcionalidades</h4>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <ul class="feature-list">
+                                    <li>Registro de fiscalizações</li>
+                                    <li>Emissão de autos de infração</li>
+                                    <li>Gestão de termos de compromisso</li>
+                                    <li>Recebimento de denúncias</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="feature-list">
+                                    <li>Georreferenciamento de ocorrências</li>
+                                    <li>Upload de fotos e documentos</li>
+                                    <li>Alertas automáticos de prazos</li>
+                                    <li>Relatórios e dashboards</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="fiscalizacoes" class="mb-5">
+                    <h2 class="section-title">Fiscalizações Ambientais</h2>
+
+                    <div class="info-card mb-4">
+                        <h4>Registro de Fiscalização</h4>
+                        <p>Sistema completo para registro e acompanhamento de ações de fiscalização.</p>
+
+                        <h5 class="mt-4">Dados Registrados</h5>
+                        <ul class="feature-list">
+                            <li>Data, hora e local da fiscalização (coordenadas GPS)</li>
+                            <li>Fiscais responsáveis</li>
+                            <li>Empreendimento/proprietário fiscalizado</li>
+                            <li>Tipo de fiscalização (rotina, denúncia, emergencial)</li>
+                            <li>Não conformidades identificadas</li>
+                            <li>Fotografias georreferenciadas</li>
+                            <li>Relatório de fiscalização (PDF)</li>
+                            <li>Medidas corretivas solicitadas</li>
+                        </ul>
+
+                        <div class="mt-4">
+                            <a href="login.html" class="btn btn-primary-custom">Registrar Nova Fiscalização</a>
+                            <a href="#" class="btn btn-secondary-custom">Consultar Fiscalizações</a>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <h5>Fiscalizações Recentes</h5>
+                        <table class="table table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Local</th>
+                                    <th>Tipo</th>
+                                    <th>Fiscal</th>
+                                    <th>Resultado</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>05/12/2024</td>
+                                    <td>Indústria ABC - Bairro Industrial</td>
+                                    <td><span class="badge bg-warning">Denúncia</span></td>
+                                    <td>João Silva</td>
+                                    <td><span class="badge bg-danger">Não Conforme</span></td>
+                                    <td><button class="btn btn-sm btn-primary-custom">Ver Detalhes</button></td>
+                                </tr>
+                                <tr>
+                                    <td>03/12/2024</td>
+                                    <td>Propriedade Rural - Zona Rural Norte</td>
+                                    <td><span class="badge bg-info">Rotina</span></td>
+                                    <td>Maria Santos</td>
+                                    <td><span class="badge bg-success">Conforme</span></td>
+                                    <td><button class="btn btn-sm btn-primary-custom">Ver Detalhes</button></td>
+                                </tr>
+                                <tr>
+                                    <td>01/12/2024</td>
+                                    <td>Obra de Construção - Centro</td>
+                                    <td><span class="badge bg-danger">Emergencial</span></td>
+                                    <td>Carlos Souza</td>
+                                    <td><span class="badge bg-danger">Não Conforme</span></td>
+                                    <td><button class="btn btn-sm btn-primary-custom">Ver Detalhes</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="autos" class="mb-5">
+                    <h2 class="section-title">Autos de Infração</h2>
+
+                    <div class="info-card mb-4">
+                        <h4>Gestão de Autos de Infração Ambiental</h4>
+                        <p>Registro e acompanhamento de penalidades aplicadas por infrações ambientais.</p>
+
+                        <h5 class="mt-4">Informações do Auto</h5>
+                        <ul class="feature-list">
+                            <li>Número do auto de infração</li>
+                            <li>Data de lavratura e notificação</li>
+                            <li>Infrator (pessoa física ou jurídica)</li>
+                            <li>Descrição da infração cometida</li>
+                            <li>Enquadramento legal (lei, decreto, artigo)</li>
+                            <li>Valor da multa aplicada</li>
+                            <li>Prazo para defesa/recurso</li>
+                            <li>Status do processo (ativo, quitado, em recurso)</li>
+                            <li>Coordenadas geográficas do local da infração</li>
+                        </ul>
+
+                        <h5 class="mt-4">Gravidade das Infrações</h5>
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-4">
+                                <div class="card border-danger">
+                                    <div class="card-body text-center">
+                                        <h6 class="text-danger">Grave</h6>
+                                        <p class="h3 mb-0">8</p>
+                                        <p class="small mb-0">Multas: R$ 250.000</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card border-warning">
+                                    <div class="card-body text-center">
+                                        <h6 class="text-warning">Média</h6>
+                                        <p class="h3 mb-0">22</p>
+                                        <p class="small mb-0">Multas: R$ 120.000</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card border-info">
+                                    <div class="card-body text-center">
+                                        <h6 class="text-info">Leve</h6>
+                                        <p class="h3 mb-0">12</p>
+                                        <p class="small mb-0">Multas: R$ 35.000</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>Acompanhamento Processual</h4>
+                        <p>Sistema de gestão do processo administrativo de cada auto de infração:</p>
+                        <ul class="feature-list">
+                            <li>Registro de defesa/recurso apresentado</li>
+                            <li>Análise técnica e jurídica</li>
+                            <li>Decisão administrativa</li>
+                            <li>Cobrança de multas</li>
+                            <li>Registro de pagamento</li>
+                            <li>Conversão em serviços ambientais (quando aplicável)</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="termos" class="mb-5">
+                    <h2 class="section-title">Termos de Compromisso</h2>
+
+                    <div class="info-card">
+                        <p>Acordos firmados entre o órgão ambiental e infratores para regularização de passivos ambientais.</p>
+
+                        <h4 class="mt-4">Dados do Termo</h4>
+                        <ul class="feature-list">
+                            <li>Número e data do termo</li>
+                            <li>Compromitente (infrator)</li>
+                            <li>Obrigações assumidas</li>
+                            <li>Cronograma de cumprimento</li>
+                            <li>Multas por descumprimento</li>
+                            <li>Área a ser recuperada (quando aplicável)</li>
+                            <li>Coordenadas geográficas</li>
+                            <li>Vistorias programadas</li>
+                        </ul>
+
+                        <h4 class="mt-4">Status dos Termos Ativos</h4>
+                        <div class="table-responsive mt-3">
+                            <table class="table table-custom">
+                                <thead>
+                                    <tr>
+                                        <th>Nº Termo</th>
+                                        <th>Compromitente</th>
+                                        <th>Objeto</th>
+                                        <th>Prazo</th>
+                                        <th>Cumprimento</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>TC-001/2024</td>
+                                        <td>Empresa XYZ Ltda</td>
+                                        <td>Recuperação de APP</td>
+                                        <td>360 dias</td>
+                                        <td>
+                                            <div class="progress" style="height: 20px;">
+                                                <div class="progress-bar bg-success" style="width: 65%">65%</div>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge bg-success">Em dia</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>TC-002/2024</td>
+                                        <td>José da Silva</td>
+                                        <td>Recomposição florestal</td>
+                                        <td>720 dias</td>
+                                        <td>
+                                            <div class="progress" style="height: 20px;">
+                                                <div class="progress-bar bg-warning" style="width: 40%">40%</div>
+                                            </div>
+                                        </td>
+                                        <td><span class="badge bg-warning">Atrasado</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="denuncias" class="mb-5">
+                    <h2 class="section-title">Denúncias Ambientais</h2>
+
+                    <div class="alert alert-custom alert-info">
+                        <h5><i class="bi bi-megaphone"></i> Canal de Denúncias</h5>
+                        <p class="mb-0">Cidadãos podem denunciar irregularidades ambientais de forma anônima ou identificada.</p>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <div class="info-card h-100">
+                                <h5>Registrar Denúncia</h5>
+                                <p>Canal disponível 24/7 para receber denúncias ambientais:</p>
+                                <ul class="feature-list">
+                                    <li>Telefone: 0800-000-0000</li>
+                                    <li>E-mail: denuncia@sismac.gov.br</li>
+                                    <li>Formulário online</li>
+                                    <li>Aplicativo móvel</li>
+                                </ul>
+                                <a href="#" class="btn btn-danger mt-3 w-100">Fazer Denúncia Online</a>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="info-card h-100">
+                                <h5>Acompanhar Denúncia</h5>
+                                <p>Protocolo para acompanhamento:</p>
+                                <div class="input-group mt-3">
+                                    <input type="text" class="form-control" placeholder="Digite o número do protocolo">
+                                    <button class="btn btn-primary-custom">Consultar</button>
+                                </div>
+                                <p class="mt-3 small text-muted">* Denúncias identificadas podem ser acompanhadas pelo protocolo gerado no ato do registro.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>Tipos de Denúncias Recebidas</h4>
+                        <div class="row g-3 mt-3">
+                            <div class="col-md-6">
+                                <ul class="feature-list">
+                                    <li>Desmatamento ilegal</li>
+                                    <li>Poluição de corpos d'água</li>
+                                    <li>Queimadas não autorizadas</li>
+                                    <li>Caça e pesca ilegais</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="feature-list">
+                                    <li>Descarte irregular de resíduos</li>
+                                    <li>Poluição sonora</li>
+                                    <li>Construções em APP</li>
+                                    <li>Maus-tratos a animais</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="dashboard" class="mb-5">
+                    <h2 class="section-title">Dashboard de Fiscalização</h2>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5>Fiscalizações por Mês (2024)</h5>
+                                    <canvas id="chartFiscalizacoes" style="max-height: 250px;"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5>Infrações por Tipo</h5>
+                                    <canvas id="chartInfracoes" style="max-height: 250px;"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="info-card">
+                                <h5>Indicadores de Desempenho</h5>
+                                <div class="row g-3 mt-3">
+                                    <div class="col-md-3">
+                                        <div class="text-center p-3 bg-light rounded">
+                                            <h6>Taxa de Regularização</h6>
+                                            <div class="progress mt-2" style="height: 25px;">
+                                                <div class="progress-bar bg-success" style="width: 78%">78%</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="text-center p-3 bg-light rounded">
+                                            <h6>Tempo Médio Resposta</h6>
+                                            <p class="h3 mb-0 text-primary">5 dias</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="text-center p-3 bg-light rounded">
+                                            <h6>Denúncias Atendidas</h6>
+                                            <div class="progress mt-2" style="height: 25px;">
+                                                <div class="progress-bar bg-info" style="width: 92%">92%</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="text-center p-3 bg-light rounded">
+                                            <h6>Multas Arrecadadas</h6>
+                                            <p class="h3 mb-0 text-success">R$ 405k</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-4">
+                                    <a href="login.html" class="btn btn-primary-custom">Acessar Dashboard Completo</a>
+                                    <a href="#" class="btn btn-secondary-custom">Gerar Relatório</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="bi bi-globe-americas"></i> SISMAC</h5>
+                    <p>Sistema Municipal de Monitoramento Ambiental de Camaçari</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Links Rápidos</h5>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="transparencia.html">Transparência</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contato</h5>
+                    <ul>
+                        <li><i class="bi bi-envelope"></i> contato@sismac.gov.br</li>
+                    </ul>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.3);">
+            <div class="text-center">
+                <p>&copy; 2025 SISMAC - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

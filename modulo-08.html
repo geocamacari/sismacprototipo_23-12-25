@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 8 - Interoperabilidade e Integração | SISMAC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-globe-americas"></i> SISMAC</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mapa.html">Mapa Interativo</a></li>
+                    <li class="nav-item"><a class="btn btn-primary-custom ms-2" href="login.html">Área Restrita</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+                    <li class="breadcrumb-item active">Módulo 8</li>
+                </ol>
+            </nav>
+            <h1><i class="bi bi-arrow-left-right"></i> Módulo 8: Interoperabilidade e Integração</h1>
+            <p class="lead">Integração com sistemas externos via API e serviços web</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="sidebar-nav">
+                    <h5 class="mb-3">Navegação</h5>
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="#visao-geral">Visão Geral</a>
+                        <a class="nav-link" href="#sis-sedur">Integração SIS-SEDUR</a>
+                        <a class="nav-link" href="#apis">APIs REST</a>
+                        <a class="nav-link" href="#wms-wfs">Serviços WMS/WFS</a>
+                        <a class="nav-link" href="#importacao">Importação de Dados</a>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <section id="visao-geral" class="mb-5">
+                    <h2 class="section-title">Visão Geral</h2>
+
+                    <div class="info-card">
+                        <p>O Módulo de Interoperabilidade permite a comunicação do SISMAC com sistemas externos, garantindo troca de dados eficiente e padronizada.</p>
+
+                        <h4 class="mt-4">Tecnologias Implementadas</h4>
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-3">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <i class="bi bi-diagram-3" style="font-size: 2rem; color: var(--primary-color);"></i>
+                                    <h6 class="mt-2">APIs REST</h6>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <i class="bi bi-map" style="font-size: 2rem; color: var(--primary-color);"></i>
+                                    <h6 class="mt-2">WMS/WFS</h6>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <i class="bi bi-file-earmark-code" style="font-size: 2rem; color: var(--primary-color);"></i>
+                                    <h6 class="mt-2">JSON/XML</h6>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <i class="bi bi-shield-check" style="font-size: 2rem; color: var(--primary-color);"></i>
+                                    <h6 class="mt-2">OAuth 2.0</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="sis-sedur" class="mb-5">
+                    <h2 class="section-title">Integração com SIS-SEDUR</h2>
+
+                    <div class="info-card mb-4">
+                        <h4>Sistema Integrado SEDUR</h4>
+                        <p>Integração completa com o SIS-SEDUR para sincronização de processos, licenças e certidões.</p>
+
+                        <h5 class="mt-4">Dados Sincronizados</h5>
+                        <ul class="feature-list">
+                            <li>Processos administrativos</li>
+                            <li>Licenças e alvarás</li>
+                            <li>Certidões</li>
+                            <li>Solicitações de serviços</li>
+                            <li>Dados cadastrais de interessados</li>
+                            <li>Coordenadas geográficas de empreendimentos</li>
+                        </ul>
+
+                        <h5 class="mt-4">Sincronização Automática</h5>
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-clock-history" style="font-size: 2rem; color: var(--primary-color);"></i>
+                                        <h6 class="mt-2">Frequência</h6>
+                                        <p class="mb-0">A cada 15 minutos</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-check-circle" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                                        <h6 class="mt-2">Status</h6>
+                                        <p class="mb-0">Ativo</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-body text-center">
+                                        <i class="bi bi-graph-up" style="font-size: 2rem; color: var(--info-color);"></i>
+                                        <h6 class="mt-2">Última Sincronização</h6>
+                                        <p class="mb-0">10 min atrás</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>Mapeamento de Dados</h4>
+                        <p>Dicionário comum de dados garantindo consistência entre sistemas:</p>
+                        <ul class="feature-list">
+                            <li>Identificador único mestre (UUID)</li>
+                            <li>Regras de transformação de dados</li>
+                            <li>Validação de integridade</li>
+                            <li>Log de sincronização</li>
+                            <li>Tratamento de erros</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="apis" class="mb-5">
+                    <h2 class="section-title">APIs REST</h2>
+
+                    <div class="info-card mb-4">
+                        <h4>Documentação da API</h4>
+                        <p>APIs RESTful para integração com sistemas de terceiros.</p>
+
+                        <h5 class="mt-4">Endpoints Disponíveis</h5>
+                        <div class="table-responsive">
+                            <table class="table table-custom">
+                                <thead>
+                                    <tr>
+                                        <th>Método</th>
+                                        <th>Endpoint</th>
+                                        <th>Descrição</th>
+                                        <th>Auth</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><span class="badge bg-success">GET</span></td>
+                                        <td>/api/v1/licencas</td>
+                                        <td>Listar licenças ambientais</td>
+                                        <td><i class="bi bi-lock-fill"></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge bg-success">GET</span></td>
+                                        <td>/api/v1/licencas/{id}</td>
+                                        <td>Buscar licença por ID</td>
+                                        <td><i class="bi bi-lock-fill"></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge bg-primary">POST</span></td>
+                                        <td>/api/v1/licencas</td>
+                                        <td>Criar nova licença</td>
+                                        <td><i class="bi bi-lock-fill"></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge bg-warning">PUT</span></td>
+                                        <td>/api/v1/licencas/{id}</td>
+                                        <td>Atualizar licença</td>
+                                        <td><i class="bi bi-lock-fill"></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge bg-success">GET</span></td>
+                                        <td>/api/v1/fiscalizacoes</td>
+                                        <td>Listar fiscalizações</td>
+                                        <td><i class="bi bi-lock-fill"></i></td>
+                                    </tr>
+                                    <tr>
+                                        <td><span class="badge bg-success">GET</span></td>
+                                        <td>/api/v1/mapas/camadas</td>
+                                        <td>Listar camadas de mapas</td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="mt-4">
+                            <a href="#" class="btn btn-primary-custom">Documentação Completa (Swagger)</a>
+                            <a href="#" class="btn btn-secondary-custom">Solicitar Chave de API</a>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>Exemplo de Requisição</h4>
+                        <pre class="bg-dark text-light p-3 rounded"><code>GET /api/v1/licencas?status=ativa&limit=10
+Authorization: Bearer {access_token}
+
+Response 200 OK:
+{
+  "total": 1234,
+  "page": 1,
+  "limit": 10,
+  "data": [
+    {
+      "id": "uuid-123",
+      "numero": "LP-001/2024",
+      "tipo": "LP",
+      "interessado": "Empresa XYZ",
+      "data_emissao": "2024-01-15",
+      "validade": "2025-01-15",
+      "status": "ativa",
+      "coordenadas": {
+        "lat": -23.5505,
+        "lng": -46.6333
+      }
+    }
+  ]
+}</code></pre>
+                    </div>
+                </section>
+
+                <section id="wms-wfs" class="mb-5">
+                    <h2 class="section-title">Serviços WMS/WFS</h2>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5><i class="bi bi-map"></i> WMS - Web Map Service</h5>
+                                    <p>Serviço de mapas para visualização de camadas geográficas.</p>
+
+                                    <h6 class="mt-3">URL Base:</h6>
+                                    <code class="d-block bg-light p-2 rounded">
+                                        https://sismac.gov.br/geoserver/wms
+                                    </code>
+
+                                    <h6 class="mt-3">Camadas Disponíveis:</h6>
+                                    <ul class="feature-list">
+                                        <li>sismac:areas_protegidas</li>
+                                        <li>sismac:hidrografia</li>
+                                        <li>sismac:licencas_ambientais</li>
+                                        <li>sismac:zoneamento</li>
+                                    </ul>
+
+                                    <a href="#" class="btn btn-primary-custom w-100 mt-3">GetCapabilities</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5><i class="bi bi-download"></i> WFS - Web Feature Service</h5>
+                                    <p>Serviço de feições para download de dados vetoriais.</p>
+
+                                    <h6 class="mt-3">URL Base:</h6>
+                                    <code class="d-block bg-light p-2 rounded">
+                                        https://sismac.gov.br/geoserver/wfs
+                                    </code>
+
+                                    <h6 class="mt-3">Formatos Suportados:</h6>
+                                    <ul class="feature-list">
+                                        <li>GeoJSON</li>
+                                        <li>GML</li>
+                                        <li>Shapefile</li>
+                                        <li>KML</li>
+                                    </ul>
+
+                                    <a href="#" class="btn btn-primary-custom w-100 mt-3">GetCapabilities</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="importacao" class="mb-5">
+                    <h2 class="section-title">Importação de Dados</h2>
+
+                    <div class="info-card mb-4">
+                        <h4>Formatos Aceitos</h4>
+                        <div class="row g-4 mt-3">
+                            <div class="col-md-4">
+                                <div class="card text-center">
+                                    <div class="card-body">
+                                        <i class="bi bi-file-earmark-code" style="font-size: 3rem; color: var(--primary-color);"></i>
+                                        <h6 class="mt-2">Dados Espaciais</h6>
+                                        <ul class="list-unstyled small">
+                                            <li>Shapefile (.shp)</li>
+                                            <li>GeoJSON (.geojson)</li>
+                                            <li>KML (.kml)</li>
+                                            <li>GeoPackage (.gpkg)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="card text-center">
+                                    <div class="card-body">
+                                        <i class="bi bi-file-earmark-spreadsheet" style="font-size: 3rem; color: var(--secondary-color);"></i>
+                                        <h6 class="mt-2">Dados Tabulares</h6>
+                                        <ul class="list-unstyled small">
+                                            <li>CSV (.csv)</li>
+                                            <li>Excel (.xlsx)</li>
+                                            <li>JSON (.json)</li>
+                                            <li>XML (.xml)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="card text-center">
+                                    <div class="card-body">
+                                        <i class="bi bi-file-earmark-pdf" style="font-size: 3rem; color: #F44336;"></i>
+                                        <h6 class="mt-2">Documentos</h6>
+                                        <ul class="list-unstyled small">
+                                            <li>PDF (.pdf)</li>
+                                            <li>Imagens (.jpg, .png)</li>
+                                            <li>Word (.docx)</li>
+                                            <li>CAD (.dwg, .dxf)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>Processo de Importação</h4>
+                        <ol>
+                            <li>Upload do arquivo via interface web ou API</li>
+                            <li>Validação automática de formato e estrutura</li>
+                            <li>Mapeamento de campos para o modelo de dados</li>
+                            <li>Validação de integridade referencial</li>
+                            <li>Importação e geração de relatório</li>
+                        </ol>
+
+                        <div class="mt-4">
+                            <a href="login.html" class="btn btn-primary-custom">Importar Dados</a>
+                            <a href="#" class="btn btn-secondary-custom">Download Template</a>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="bi bi-globe-americas"></i> SISMAC</h5>
+                    <p>Sistema Municipal de Monitoramento Ambiental de Camaçari</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Links Rápidos</h5>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="transparencia.html">Transparência</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contato</h5>
+                    <ul>
+                        <li><i class="bi bi-envelope"></i> contato@sismac.gov.br</li>
+                    </ul>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.3);">
+            <div class="text-center">
+                <p>&copy; 2025 SISMAC - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

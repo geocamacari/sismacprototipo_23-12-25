@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 4 - Águas e Saneamento | SISMAC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-globe-americas"></i> SISMAC</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mapa.html">Mapa Interativo</a></li>
+                    <li class="nav-item"><a class="btn btn-primary-custom ms-2" href="login.html">Área Restrita</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+                    <li class="breadcrumb-item active">Módulo 4</li>
+                </ol>
+            </nav>
+            <h1><i class="bi bi-droplet"></i> Módulo 4: Águas e Saneamento</h1>
+            <p class="lead">Gestão de recursos hídricos e saneamento básico municipal</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="sidebar-nav">
+                    <h5 class="mb-3">Navegação</h5>
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="#visao-geral">Visão Geral</a>
+                        <a class="nav-link" href="#hidrografia">Base Hidrográfica</a>
+                        <a class="nav-link" href="#saneamento">Saneamento Básico</a>
+                        <a class="nav-link" href="#vulnerabilidade">Vulnerabilidades</a>
+                        <a class="nav-link" href="#normas">Normas Jurídicas</a>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <section id="visao-geral" class="mb-5">
+                    <h2 class="section-title">Visão Geral</h2>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-value">8</div>
+                                <div class="stat-label">Bacias Hidrográficas</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-value">45</div>
+                                <div class="stat-label">Nascentes Protegidas</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-value">85%</div>
+                                <div class="stat-label">Cobertura Água</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-value">82%</div>
+                                <div class="stat-label">Cobertura Esgoto</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <p>O Módulo de Águas e Saneamento gerencia informações sobre recursos hídricos, infraestrutura de saneamento básico, vulnerabilidades hídricas e normas jurídicas relacionadas.</p>
+
+                        <h4 class="mt-4">Principais Componentes</h4>
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-6">
+                                <ul class="feature-list">
+                                    <li>Base hidrográfica municipal</li>
+                                    <li>Redes de água e esgoto</li>
+                                    <li>Drenagem pluvial</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="feature-list">
+                                    <li>Pontos de vulnerabilidade</li>
+                                    <li>Áreas de alagamento</li>
+                                    <li>Legislação e normas</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="hidrografia" class="mb-5">
+                    <h2 class="section-title">Base Hidrográfica Municipal</h2>
+
+                    <div class="info-card mb-4">
+                        <h4><i class="bi bi-water"></i> Recursos Hídricos</h4>
+
+                        <div class="accordion mt-3" id="hidricosAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#bacias">
+                                        Bacias Hidrográficas
+                                    </button>
+                                </h2>
+                                <div id="bacias" class="accordion-collapse collapse show" data-bs-parent="#hidricosAccordion">
+                                    <div class="accordion-body">
+                                        <p><strong>Total:</strong> 8 bacias</p>
+                                        <div class="table-responsive">
+                                            <table class="table table-custom">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Bacia</th>
+                                                        <th>Área (km²)</th>
+                                                        <th>Status</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>Bacia do Rio Principal</td>
+                                                        <td>145</td>
+                                                        <td><span class="badge bg-success">Boa</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Bacia do Córrego Norte</td>
+                                                        <td>52</td>
+                                                        <td><span class="badge bg-warning">Regular</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Bacia do Ribeirão Sul</td>
+                                                        <td>78</td>
+                                                        <td><span class="badge bg-success">Boa</span></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#nascentes">
+                                        Nascentes
+                                    </button>
+                                </h2>
+                                <div id="nascentes" class="accordion-collapse collapse" data-bs-parent="#hidricosAccordion">
+                                    <div class="accordion-body">
+                                        <p><strong>Total Cadastradas:</strong> 45 nascentes</p>
+                                        <ul class="feature-list">
+                                            <li>Nascentes protegidas: 40</li>
+                                            <li>Nascentes em recuperação: 3</li>
+                                            <li>Nascentes degradadas: 2</li>
+                                        </ul>
+                                        <p class="mt-3"><strong>Dados Registrados:</strong></p>
+                                        <ul>
+                                            <li>Localização GPS</li>
+                                            <li>Vazão estimada</li>
+                                            <li>Qualidade da água</li>
+                                            <li>Estado de conservação</li>
+                                            <li>Vegetação no entorno</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mananciais">
+                                        Mananciais
+                                    </button>
+                                </h2>
+                                <div id="mananciais" class="accordion-collapse collapse" data-bs-parent="#hidricosAccordion">
+                                    <div class="accordion-body">
+                                        <p><strong>Mananciais de Abastecimento:</strong> 3 principais</p>
+                                        <ul class="feature-list">
+                                            <li>Reservatório Principal - Capacidade: 15 milhões m³</li>
+                                            <li>Represa Norte - Capacidade: 8 milhões m³</li>
+                                            <li>Captação Rio Sul - Vazão: 500 L/s</li>
+                                        </ul>
+                                        <p class="mt-3">Todos os mananciais possuem Plano de Segurança da Água (PSA) e monitoramento contínuo de qualidade.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>Monitoramento de Qualidade</h4>
+                        <p>Sistema de monitoramento com 15 pontos de coleta distribuídos nas principais bacias.</p>
+                        <div class="row g-3 mt-3">
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <i class="bi bi-droplet-fill" style="font-size: 2rem; color: #2196F3;"></i>
+                                    <h5 class="mt-2">pH</h5>
+                                    <p class="mb-0">6.5 - 7.5</p>
+                                    <small class="text-muted">Adequado</small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <i class="bi bi-thermometer-half" style="font-size: 2rem; color: #FF9800;"></i>
+                                    <h5 class="mt-2">Temperatura</h5>
+                                    <p class="mb-0">22°C - 25°C</p>
+                                    <small class="text-muted">Normal</small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <i class="bi bi-speedometer" style="font-size: 2rem; color: #4CAF50;"></i>
+                                    <h5 class="mt-2">OD</h5>
+                                    <p class="mb-0">6.5 mg/L</p>
+                                    <small class="text-muted">Ótimo</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="saneamento" class="mb-5">
+                    <h2 class="section-title">Saneamento Básico Municipal</h2>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5><i class="bi bi-droplet text-primary"></i> Abastecimento de Água</h5>
+                                    <div class="mt-3">
+                                        <p><strong>Cobertura:</strong> 85% da população</p>
+                                        <p><strong>Extensão da rede:</strong> 320 km</p>
+                                        <p><strong>Estações de tratamento:</strong> 3</p>
+                                        <p><strong>Reservatórios:</strong> 12 unidades</p>
+                                        <p><strong>Perdas na distribuição:</strong> 25%</p>
+                                    </div>
+                                    <div class="progress mt-3" style="height: 25px;">
+                                        <div class="progress-bar bg-primary" style="width: 85%">85%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5><i class="bi bi-diagram-3 text-success"></i> Esgotamento Sanitário</h5>
+                                    <div class="mt-3">
+                                        <p><strong>Cobertura:</strong> 82% da população</p>
+                                        <p><strong>Extensão da rede:</strong> 280 km</p>
+                                        <p><strong>ETEs:</strong> 2 estações</p>
+                                        <p><strong>Tratamento:</strong> 95% do coletado</p>
+                                        <p><strong>Eficiência de remoção:</strong> 92%</p>
+                                    </div>
+                                    <div class="progress mt-3" style="height: 25px;">
+                                        <div class="progress-bar bg-success" style="width: 82%">82%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5><i class="bi bi-cloud-rain text-info"></i> Drenagem Pluvial</h5>
+                                    <div class="mt-3">
+                                        <p><strong>Extensão da rede:</strong> 180 km</p>
+                                        <p><strong>Galerias principais:</strong> 45 km</p>
+                                        <p><strong>Bocas de lobo:</strong> 2.500 unidades</p>
+                                        <p><strong>Bacias de detenção:</strong> 8 unidades</p>
+                                        <p><strong>Pontos críticos:</strong> 12 locais</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5><i class="bi bi-trash text-warning"></i> Resíduos Sólidos</h5>
+                                    <div class="mt-3">
+                                        <p><strong>Coleta regular:</strong> 100% área urbana</p>
+                                        <p><strong>Coleta seletiva:</strong> 80% cobertura</p>
+                                        <p><strong>Volume coletado:</strong> 450 ton/dia</p>
+                                        <p><strong>Taxa de reciclagem:</strong> 28%</p>
+                                        <p><strong>Aterro sanitário:</strong> Licenciado</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>Plano Municipal de Saneamento Básico</h4>
+                        <p>Vigência: 2020-2040</p>
+                        <ul class="feature-list">
+                            <li>Meta de universalização do abastecimento de água até 2030</li>
+                            <li>Meta de universalização do esgotamento sanitário até 2033</li>
+                            <li>Redução de perdas para 20% até 2028</li>
+                            <li>Ampliação da coleta seletiva para 100% até 2025</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary-custom mt-3">Baixar Plano Completo (PDF)</a>
+                    </div>
+                </section>
+
+                <section id="vulnerabilidade" class="mb-5">
+                    <h2 class="section-title">Vulnerabilidades Hídricas</h2>
+
+                    <div class="alert alert-custom alert-warning">
+                        <h5><i class="bi bi-exclamation-triangle"></i> Áreas de Atenção</h5>
+                        <p>12 pontos críticos identificados com histórico de alagamentos e inundações.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>Pontos de Alagamento Recorrente</h4>
+                        <div class="table-responsive">
+                            <table class="table table-custom">
+                                <thead>
+                                    <tr>
+                                        <th>Local</th>
+                                        <th>Frequência</th>
+                                        <th>Nível de Risco</th>
+                                        <th>Ações Previstas</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Av. Central - Bairro Centro</td>
+                                        <td>8x/ano</td>
+                                        <td><span class="badge bg-danger">Alto</span></td>
+                                        <td>Ampliação de galeria - 2025</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Rua das Flores - Jardim Verde</td>
+                                        <td>5x/ano</td>
+                                        <td><span class="badge bg-warning">Médio</span></td>
+                                        <td>Bacia de detenção - 2026</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Córrego do Norte - Divisa</td>
+                                        <td>3x/ano</td>
+                                        <td><span class="badge bg-warning">Médio</span></td>
+                                        <td>Desassoreamento - 2025</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h4 class="mt-4">Análise de Vulnerabilidade</h4>
+                        <p>Mapas de vulnerabilidade hídrica considerando:</p>
+                        <ul class="feature-list">
+                            <li>Declividade do terreno</li>
+                            <li>Impermeabilização do solo</li>
+                            <li>Capacidade de drenagem</li>
+                            <li>Histórico de eventos</li>
+                            <li>Ocupação urbana</li>
+                        </ul>
+
+                        <a href="mapa.html" class="btn btn-primary-custom mt-3">Ver Mapa de Vulnerabilidade</a>
+                    </div>
+                </section>
+
+                <section id="normas" class="mb-5">
+                    <h2 class="section-title">Normas Jurídicas</h2>
+
+                    <div class="info-card">
+                        <h4>Legislação Municipal sobre Recursos Hídricos e Saneamento</h4>
+
+                        <div class="accordion mt-4" id="normasAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#lei1">
+                                        Lei Municipal nº 1.234/2020 - Política Municipal de Recursos Hídricos
+                                    </button>
+                                </h2>
+                                <div id="lei1" class="accordion-collapse collapse show" data-bs-parent="#normasAccordion">
+                                    <div class="accordion-body">
+                                        <p><strong>Ementa:</strong> Institui a Política Municipal de Recursos Hídricos e cria o Sistema Municipal de Gerenciamento de Recursos Hídricos.</p>
+                                        <p><strong>Data de Publicação:</strong> 15/03/2020</p>
+                                        <a href="#" class="btn btn-sm btn-primary-custom">Baixar PDF</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#lei2">
+                                        Lei Municipal nº 1.456/2019 - Plano Municipal de Saneamento Básico
+                                    </button>
+                                </h2>
+                                <div id="lei2" class="accordion-collapse collapse" data-bs-parent="#normasAccordion">
+                                    <div class="accordion-body">
+                                        <p><strong>Ementa:</strong> Aprova o Plano Municipal de Saneamento Básico e estabelece diretrizes para os serviços de abastecimento de água, esgotamento sanitário, drenagem e resíduos sólidos.</p>
+                                        <p><strong>Data de Publicação:</strong> 20/12/2019</p>
+                                        <a href="#" class="btn btn-sm btn-primary-custom">Baixar PDF</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#decreto1">
+                                        Decreto nº 2.345/2021 - Proteção de Nascentes
+                                    </button>
+                                </h2>
+                                <div id="decreto1" class="accordion-collapse collapse" data-bs-parent="#normasAccordion">
+                                    <div class="accordion-body">
+                                        <p><strong>Ementa:</strong> Regulamenta a proteção de nascentes e estabelece diretrizes para recuperação de áreas degradadas no entorno de recursos hídricos.</p>
+                                        <p><strong>Data de Publicação:</strong> 08/06/2021</p>
+                                        <a href="#" class="btn btn-sm btn-primary-custom">Baixar PDF</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <a href="#" class="btn btn-secondary-custom">Ver Todas as Normas</a>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="bi bi-globe-americas"></i> SISMAC</h5>
+                    <p>Sistema Municipal de Monitoramento Ambiental de Camaçari</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Links Rápidos</h5>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="transparencia.html">Transparência</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contato</h5>
+                    <ul>
+                        <li><i class="bi bi-envelope"></i> contato@sismac.gov.br</li>
+                    </ul>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.3);">
+            <div class="text-center">
+                <p>&copy; 2025 SISMAC - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

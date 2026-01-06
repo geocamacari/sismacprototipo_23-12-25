@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Processos | SISMAC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+    <style>
+        .process-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .badge-em-analise { background: #ffc107; color: #000; }
+        .badge-aprovado { background: #28a745; color: #fff; }
+        .badge-pendente { background: #dc3545; color: #fff; }
+        .badge-deferido { background: #17a2b8; color: #fff; }
+        .filter-tabs {
+            border-bottom: 2px solid #e9ecef;
+            margin-bottom: 25px;
+        }
+        .filter-tab {
+            padding: 12px 24px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        .filter-tab:hover {
+            background: #f8f9fa;
+        }
+        .filter-tab.active {
+            border-bottom-color: var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        .process-table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .action-btn {
+            padding: 4px 10px;
+            font-size: 0.85rem;
+            margin: 0 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="dashboard.html">
+                <i class="bi bi-speedometer2"></i> Dashboard - SISMAC
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="processos.html">
+                            <i class="bi bi-folder"></i> Processos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="licencas.html">
+                            <i class="bi bi-file-earmark-text"></i> Licenças
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cmapd.html">
+                            <i class="bi bi-clipboard-data"></i> CMAPD
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="mapa.html">
+                            <i class="bi bi-map"></i> Mapa
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-primary ms-2" href="index.html">
+                            <i class="bi bi-house"></i> Site Público
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
+                    <li class="breadcrumb-item active">Meus Processos</li>
+                </ol>
+            </nav>
+            <h1><i class="bi bi-folder"></i> Meus Processos</h1>
+            <p class="lead">Acompanhe todos os seus processos administrativos e de licenciamento</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mb-5">
+
+        <!-- Statistics Row -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <h3 class="text-primary mb-0">12</h3>
+                        <small class="text-muted">Total de Processos</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <h3 class="text-warning mb-0">4</h3>
+                        <small class="text-muted">Em Análise</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <h3 class="text-success mb-0">6</h3>
+                        <small class="text-muted">Aprovados</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <h3 class="text-danger mb-0">2</h3>
+                        <small class="text-muted">Pendentes</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions Bar -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-search"></i></span>
+                            <input type="text" class="form-control" placeholder="Buscar por número, tipo ou descrição...">
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <button class="btn btn-outline-secondary">
+                            <i class="bi bi-funnel"></i> Filtros
+                        </button>
+                        <button class="btn btn-outline-secondary">
+                            <i class="bi bi-download"></i> Exportar
+                        </button>
+                        <button class="btn btn-primary-custom">
+                            <i class="bi bi-plus-circle"></i> Novo Processo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+            <button class="filter-tab active">Todos (12)</button>
+            <button class="filter-tab">Em Análise (4)</button>
+            <button class="filter-tab">Aprovados (6)</button>
+            <button class="filter-tab">Pendentes (2)</button>
+        </div>
+
+        <!-- Processes Table -->
+        <div class="card process-table shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Número</th>
+                            <th>Tipo de Processo</th>
+                            <th>Empreendimento</th>
+                            <th>Data Protocolo</th>
+                            <th>Status</th>
+                            <th>Responsável</th>
+                            <th class="text-center">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>2024-001</strong></td>
+                            <td><i class="bi bi-file-earmark-text text-primary"></i> Licença Prévia</td>
+                            <td>Loteamento Jardim das Flores</td>
+                            <td>15/01/2024</td>
+                            <td><span class="process-badge badge-em-analise">Em Análise</span></td>
+                            <td>João Silva</td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-outline-primary action-btn" title="Ver Detalhes">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary action-btn" title="Documentos">
+                                    <i class="bi bi-file-earmark"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info action-btn" title="Histórico">
+                                    <i class="bi bi-clock-history"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>2024-002</strong></td>
+                            <td><i class="bi bi-file-earmark-check text-success"></i> Licença de Instalação</td>
+                            <td>Condomínio Vila Verde</td>
+                            <td>22/01/2024</td>
+                            <td><span class="process-badge badge-aprovado">Aprovado</span></td>
+                            <td>Maria Santos</td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-outline-primary action-btn">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary action-btn">
+                                    <i class="bi bi-file-earmark"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info action-btn">
+                                    <i class="bi bi-clock-history"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>2024-003</strong></td>
+                            <td><i class="bi bi-file-earmark-x text-danger"></i> Autorização de Supressão</td>
+                            <td>Reforma Comercial Centro</td>
+                            <td>05/02/2024</td>
+                            <td><span class="process-badge badge-pendente">Pendente</span></td>
+                            <td>Carlos Oliveira</td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-outline-primary action-btn">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary action-btn">
+                                    <i class="bi bi-file-earmark"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info action-btn">
+                                    <i class="bi bi-clock-history"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>2024-004</strong></td>
+                            <td><i class="bi bi-file-earmark-text text-primary"></i> Licença de Operação</td>
+                            <td>Indústria XYZ Ltda</td>
+                            <td>12/02/2024</td>
+                            <td><span class="process-badge badge-em-analise">Em Análise</span></td>
+                            <td>Ana Paula</td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-outline-primary action-btn">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary action-btn">
+                                    <i class="bi bi-file-earmark"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info action-btn">
+                                    <i class="bi bi-clock-history"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>2024-005</strong></td>
+                            <td><i class="bi bi-file-earmark-check text-success"></i> Licença Simplificada</td>
+                            <td>Restaurante Sabor & Arte</td>
+                            <td>18/02/2024</td>
+                            <td><span class="process-badge badge-deferido">Deferido</span></td>
+                            <td>Pedro Costa</td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-outline-primary action-btn">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary action-btn">
+                                    <i class="bi bi-file-earmark"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info action-btn">
+                                    <i class="bi bi-clock-history"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>2024-006</strong></td>
+                            <td><i class="bi bi-file-earmark-text text-primary"></i> Renovação de LP</td>
+                            <td>Posto de Combustíveis Alpha</td>
+                            <td>25/02/2024</td>
+                            <td><span class="process-badge badge-em-analise">Em Análise</span></td>
+                            <td>João Silva</td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-outline-primary action-btn">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary action-btn">
+                                    <i class="bi bi-file-earmark"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info action-btn">
+                                    <i class="bi bi-clock-history"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>2024-007</strong></td>
+                            <td><i class="bi bi-file-earmark-check text-success"></i> Declaração de Dispensa</td>
+                            <td>Clínica Médica Bem Estar</td>
+                            <td>03/03/2024</td>
+                            <td><span class="process-badge badge-aprovado">Aprovado</span></td>
+                            <td>Maria Santos</td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-outline-primary action-btn">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary action-btn">
+                                    <i class="bi bi-file-earmark"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info action-btn">
+                                    <i class="bi bi-clock-history"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>2024-008</strong></td>
+                            <td><i class="bi bi-file-earmark-text text-primary"></i> Autorização Ambiental</td>
+                            <td>Evento Cultural - Praça Central</td>
+                            <td>10/03/2024</td>
+                            <td><span class="process-badge badge-em-analise">Em Análise</span></td>
+                            <td>Carlos Oliveira</td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-outline-primary action-btn">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary action-btn">
+                                    <i class="bi bi-file-earmark"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info action-btn">
+                                    <i class="bi bi-clock-history"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>2024-009</strong></td>
+                            <td><i class="bi bi-file-earmark-check text-success"></i> Licença de Operação</td>
+                            <td>Padaria e Confeitaria Pão Quente</td>
+                            <td>15/03/2024</td>
+                            <td><span class="process-badge badge-aprovado">Aprovado</span></td>
+                            <td>Ana Paula</td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-outline-primary action-btn">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary action-btn">
+                                    <i class="bi bi-file-earmark"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info action-btn">
+                                    <i class="bi bi-clock-history"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>2024-010</strong></td>
+                            <td><i class="bi bi-file-earmark-x text-danger"></i> Licença Prévia</td>
+                            <td>Construção Residencial Multifamiliar</td>
+                            <td>22/03/2024</td>
+                            <td><span class="process-badge badge-pendente">Pendente</span></td>
+                            <td>Pedro Costa</td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-outline-primary action-btn">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary action-btn">
+                                    <i class="bi bi-file-earmark"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info action-btn">
+                                    <i class="bi bi-clock-history"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>2024-011</strong></td>
+                            <td><i class="bi bi-file-earmark-check text-success"></i> Renovação LO</td>
+                            <td>Academia Corpo & Mente</td>
+                            <td>28/03/2024</td>
+                            <td><span class="process-badge badge-aprovado">Aprovado</span></td>
+                            <td>João Silva</td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-outline-primary action-btn">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary action-btn">
+                                    <i class="bi bi-file-earmark"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info action-btn">
+                                    <i class="bi bi-clock-history"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>2024-012</strong></td>
+                            <td><i class="bi bi-file-earmark-check text-success"></i> Outorga de Uso de Água</td>
+                            <td>Empresa Agrícola Rural</td>
+                            <td>05/04/2024</td>
+                            <td><span class="process-badge badge-aprovado">Aprovado</span></td>
+                            <td>Maria Santos</td>
+                            <td class="text-center">
+                                <button class="btn btn-sm btn-outline-primary action-btn">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary action-btn">
+                                    <i class="bi bi-file-earmark"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-info action-btn">
+                                    <i class="bi bi-clock-history"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="d-flex justify-content-between align-items-center mt-4">
+            <div class="text-muted">
+                Mostrando 12 de 12 processos
+            </div>
+            <nav>
+                <ul class="pagination mb-0">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#"><i class="bi bi-chevron-left"></i></a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#"><i class="bi bi-chevron-right"></i></a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="text-center">
+                <p>&copy; 2025 SISMAC - Sistema Municipal de Monitoramento Ambiental de Camaçari</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

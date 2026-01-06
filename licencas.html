@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minhas Licenças | SISMAC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+    <style>
+        .license-card {
+            border-left: 4px solid;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .license-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .license-card.valida { border-left-color: #28a745; }
+        .license-card.vencendo { border-left-color: #ffc107; }
+        .license-card.vencida { border-left-color: #dc3545; }
+
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .status-valida { background: #d4edda; color: #155724; }
+        .status-vencendo { background: #fff3cd; color: #856404; }
+        .status-vencida { background: #f8d7da; color: #721c24; }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e9ecef;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 15px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--primary-color);
+        }
+        .license-icon {
+            font-size: 3rem;
+            opacity: 0.2;
+            position: absolute;
+            right: 20px;
+            top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="dashboard.html">
+                <i class="bi bi-speedometer2"></i> Dashboard - SISMAC
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="processos.html">
+                            <i class="bi bi-folder"></i> Processos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="licencas.html">
+                            <i class="bi bi-file-earmark-text"></i> Licenças
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cmapd.html">
+                            <i class="bi bi-clipboard-data"></i> CMAPD
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="mapa.html">
+                            <i class="bi bi-map"></i> Mapa
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-primary ms-2" href="index.html">
+                            <i class="bi bi-house"></i> Site Público
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
+                    <li class="breadcrumb-item active">Minhas Licenças</li>
+                </ol>
+            </nav>
+            <h1><i class="bi bi-file-earmark-text"></i> Minhas Licenças Ambientais</h1>
+            <p class="lead">Gerencie e acompanhe suas licenças e autorizações ambientais</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mb-5">
+
+        <!-- Statistics Row -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <h3 class="text-success mb-0">8</h3>
+                        <small class="text-muted">Licenças Válidas</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <h3 class="text-warning mb-0">2</h3>
+                        <small class="text-muted">Vencem em 30 dias</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <h3 class="text-info mb-0">3</h3>
+                        <small class="text-muted">Em Renovação</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <h3 class="text-primary mb-0">13</h3>
+                        <small class="text-muted">Total</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions Bar -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <div class="btn-group" role="group">
+                            <button class="btn btn-outline-secondary active">
+                                <i class="bi bi-grid-3x3"></i> Todas
+                            </button>
+                            <button class="btn btn-outline-secondary">
+                                <i class="bi bi-check-circle"></i> Válidas
+                            </button>
+                            <button class="btn btn-outline-secondary">
+                                <i class="bi bi-exclamation-triangle"></i> Vencendo
+                            </button>
+                            <button class="btn btn-outline-secondary">
+                                <i class="bi bi-x-circle"></i> Vencidas
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <button class="btn btn-outline-secondary">
+                            <i class="bi bi-download"></i> Exportar
+                        </button>
+                        <button class="btn btn-primary-custom">
+                            <i class="bi bi-plus-circle"></i> Nova Solicitação
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Licenses Grid -->
+        <div class="row g-4 mb-4">
+
+            <!-- License 1 - LP Válida -->
+            <div class="col-md-6">
+                <div class="card license-card valida shadow-sm">
+                    <div class="card-body position-relative">
+                        <i class="bi bi-file-earmark-check license-icon text-success"></i>
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h5 class="mb-1">Licença Prévia</h5>
+                                <p class="text-muted mb-0"><strong>LP-2024-001</strong></p>
+                            </div>
+                            <span class="status-badge status-valida">
+                                <i class="bi bi-check-circle"></i> Válida
+                            </span>
+                        </div>
+                        <p class="mb-2"><i class="bi bi-building"></i> <strong>Empreendimento:</strong> Loteamento Jardim das Flores</p>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <small class="text-muted d-block">Emissão</small>
+                                <strong>15/02/2024</strong>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Validade</small>
+                                <strong>15/02/2026</strong>
+                            </div>
+                        </div>
+                        <div class="progress mb-3" style="height: 6px;">
+                            <div class="progress-bar bg-success" style="width: 35%"></div>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <button class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-download"></i> Baixar PDF
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-eye"></i> Detalhes
+                            </button>
+                            <button class="btn btn-sm btn-outline-info">
+                                <i class="bi bi-arrow-repeat"></i> Renovar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- License 2 - LI Vencendo -->
+            <div class="col-md-6">
+                <div class="card license-card vencendo shadow-sm">
+                    <div class="card-body position-relative">
+                        <i class="bi bi-file-earmark-exclamation license-icon text-warning"></i>
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h5 class="mb-1">Licença de Instalação</h5>
+                                <p class="text-muted mb-0"><strong>LI-2023-045</strong></p>
+                            </div>
+                            <span class="status-badge status-vencendo">
+                                <i class="bi bi-exclamation-triangle"></i> Vence em 15 dias
+                            </span>
+                        </div>
+                        <p class="mb-2"><i class="bi bi-building"></i> <strong>Empreendimento:</strong> Condomínio Vila Verde</p>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <small class="text-muted d-block">Emissão</small>
+                                <strong>28/12/2023</strong>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Validade</small>
+                                <strong class="text-warning">26/12/2025</strong>
+                            </div>
+                        </div>
+                        <div class="progress mb-3" style="height: 6px;">
+                            <div class="progress-bar bg-warning" style="width: 92%"></div>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <button class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-download"></i> Baixar PDF
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-eye"></i> Detalhes
+                            </button>
+                            <button class="btn btn-sm btn-warning text-white">
+                                <i class="bi bi-arrow-repeat"></i> Renovar Agora
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- License 3 - LO Válida -->
+            <div class="col-md-6">
+                <div class="card license-card valida shadow-sm">
+                    <div class="card-body position-relative">
+                        <i class="bi bi-file-earmark-check license-icon text-success"></i>
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h5 class="mb-1">Licença de Operação</h5>
+                                <p class="text-muted mb-0"><strong>LO-2024-012</strong></p>
+                            </div>
+                            <span class="status-badge status-valida">
+                                <i class="bi bi-check-circle"></i> Válida
+                            </span>
+                        </div>
+                        <p class="mb-2"><i class="bi bi-building"></i> <strong>Empreendimento:</strong> Indústria XYZ Ltda</p>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <small class="text-muted d-block">Emissão</small>
+                                <strong>10/03/2024</strong>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Validade</small>
+                                <strong>10/03/2027</strong>
+                            </div>
+                        </div>
+                        <div class="progress mb-3" style="height: 6px;">
+                            <div class="progress-bar bg-success" style="width: 25%"></div>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <button class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-download"></i> Baixar PDF
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-eye"></i> Detalhes
+                            </button>
+                            <button class="btn btn-sm btn-outline-success">
+                                <i class="bi bi-clipboard-check"></i> Condicionantes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- License 4 - Autorização Válida -->
+            <div class="col-md-6">
+                <div class="card license-card valida shadow-sm">
+                    <div class="card-body position-relative">
+                        <i class="bi bi-file-earmark-check license-icon text-success"></i>
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h5 class="mb-1">Autorização Ambiental</h5>
+                                <p class="text-muted mb-0"><strong>AA-2024-008</strong></p>
+                            </div>
+                            <span class="status-badge status-valida">
+                                <i class="bi bi-check-circle"></i> Válida
+                            </span>
+                        </div>
+                        <p class="mb-2"><i class="bi bi-building"></i> <strong>Empreendimento:</strong> Posto de Combustíveis Alpha</p>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <small class="text-muted d-block">Emissão</small>
+                                <strong>22/03/2024</strong>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Validade</small>
+                                <strong>22/03/2026</strong>
+                            </div>
+                        </div>
+                        <div class="progress mb-3" style="height: 6px;">
+                            <div class="progress-bar bg-success" style="width: 40%"></div>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <button class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-download"></i> Baixar PDF
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-eye"></i> Detalhes
+                            </button>
+                            <button class="btn btn-sm btn-outline-info">
+                                <i class="bi bi-arrow-repeat"></i> Renovar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- License 5 - Licença Simplificada -->
+            <div class="col-md-6">
+                <div class="card license-card valida shadow-sm">
+                    <div class="card-body position-relative">
+                        <i class="bi bi-file-earmark-check license-icon text-success"></i>
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h5 class="mb-1">Licença Simplificada</h5>
+                                <p class="text-muted mb-0"><strong>LS-2024-015</strong></p>
+                            </div>
+                            <span class="status-badge status-valida">
+                                <i class="bi bi-check-circle"></i> Válida
+                            </span>
+                        </div>
+                        <p class="mb-2"><i class="bi bi-shop"></i> <strong>Empreendimento:</strong> Restaurante Sabor & Arte</p>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <small class="text-muted d-block">Emissão</small>
+                                <strong>05/04/2024</strong>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Validade</small>
+                                <strong>05/04/2028</strong>
+                            </div>
+                        </div>
+                        <div class="progress mb-3" style="height: 6px;">
+                            <div class="progress-bar bg-success" style="width: 18%"></div>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <button class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-download"></i> Baixar PDF
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-eye"></i> Detalhes
+                            </button>
+                            <button class="btn btn-sm btn-outline-success">
+                                <i class="bi bi-shield-check"></i> Certidão
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- License 6 - Outorga Vencendo -->
+            <div class="col-md-6">
+                <div class="card license-card vencendo shadow-sm">
+                    <div class="card-body position-relative">
+                        <i class="bi bi-file-earmark-exclamation license-icon text-warning"></i>
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h5 class="mb-1">Outorga de Uso de Água</h5>
+                                <p class="text-muted mb-0"><strong>OUT-2023-032</strong></p>
+                            </div>
+                            <span class="status-badge status-vencendo">
+                                <i class="bi bi-exclamation-triangle"></i> Vence em 28 dias
+                            </span>
+                        </div>
+                        <p class="mb-2"><i class="bi bi-tree"></i> <strong>Empreendimento:</strong> Empresa Agrícola Rural</p>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <small class="text-muted d-block">Emissão</small>
+                                <strong>08/01/2023</strong>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted d-block">Validade</small>
+                                <strong class="text-warning">08/01/2026</strong>
+                            </div>
+                        </div>
+                        <div class="progress mb-3" style="height: 6px;">
+                            <div class="progress-bar bg-warning" style="width: 88%"></div>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <button class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-download"></i> Baixar PDF
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-eye"></i> Detalhes
+                            </button>
+                            <button class="btn btn-sm btn-warning text-white">
+                                <i class="bi bi-arrow-repeat"></i> Renovar Agora
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Additional Info Section -->
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0"><i class="bi bi-info-circle"></i> Condicionantes e Obrigações</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="accordion" id="condicionantesAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#cond1">
+                                        LO-2024-012 - Indústria XYZ (3 condicionantes ativas)
+                                    </button>
+                                </h2>
+                                <div id="cond1" class="accordion-collapse collapse show" data-bs-parent="#condicionantesAccordion">
+                                    <div class="accordion-body">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item d-flex justify-content-between align-items-start">
+                                                <div>
+                                                    <strong>Monitoramento de Efluentes</strong>
+                                                    <p class="mb-0 small text-muted">Apresentar relatório trimestral de análise físico-química</p>
+                                                </div>
+                                                <span class="badge bg-success">Em Dia</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-start">
+                                                <div>
+                                                    <strong>Sistema de Tratamento</strong>
+                                                    <p class="mb-0 small text-muted">Manutenção preventiva semestral da ETE</p>
+                                                </div>
+                                                <span class="badge bg-success">Em Dia</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-start">
+                                                <div>
+                                                    <strong>Programa de Educação Ambiental</strong>
+                                                    <p class="mb-0 small text-muted">Realizar campanhas anuais com comunidade local</p>
+                                                </div>
+                                                <span class="badge bg-warning text-dark">Vence 15/01/2026</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cond2">
+                                        LP-2024-001 - Loteamento Jardim das Flores (2 condicionantes)
+                                    </button>
+                                </h2>
+                                <div id="cond2" class="accordion-collapse collapse" data-bs-parent="#condicionantesAccordion">
+                                    <div class="accordion-body">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item d-flex justify-content-between align-items-start">
+                                                <div>
+                                                    <strong>Preservação de APP</strong>
+                                                    <p class="mb-0 small text-muted">Manter Área de Preservação Permanente intacta</p>
+                                                </div>
+                                                <span class="badge bg-success">Em Dia</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-start">
+                                                <div>
+                                                    <strong>Infraestrutura de Drenagem</strong>
+                                                    <p class="mb-0 small text-muted">Executar sistema conforme projeto aprovado</p>
+                                                </div>
+                                                <span class="badge bg-info">Em Andamento</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-white">
+                        <h6 class="mb-0"><i class="bi bi-bell"></i> Alertas e Notificações</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-warning mb-2">
+                            <small><i class="bi bi-exclamation-triangle"></i> <strong>2 licenças</strong> vencem em menos de 30 dias</small>
+                        </div>
+                        <div class="alert alert-info mb-2">
+                            <small><i class="bi bi-info-circle"></i> <strong>3 processos</strong> de renovação em andamento</small>
+                        </div>
+                        <div class="alert alert-success mb-0">
+                            <small><i class="bi bi-check-circle"></i> Todas as condicionantes em dia</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white">
+                        <h6 class="mb-0"><i class="bi bi-calendar-event"></i> Próximos Vencimentos</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <small class="text-muted">15 dias</small>
+                                <div><strong>LI-2023-045</strong></div>
+                                <small>Condomínio Vila Verde</small>
+                            </div>
+                            <div class="timeline-item">
+                                <small class="text-muted">28 dias</small>
+                                <div><strong>OUT-2023-032</strong></div>
+                                <small>Empresa Agrícola</small>
+                            </div>
+                            <div class="timeline-item">
+                                <small class="text-muted">145 dias</small>
+                                <div><strong>AA-2024-008</strong></div>
+                                <small>Posto Alpha</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5">
+        <div class="container">
+            <div class="text-center">
+                <p>&copy; 2025 SISMAC - Sistema Municipal de Monitoramento Ambiental de Camaçari</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

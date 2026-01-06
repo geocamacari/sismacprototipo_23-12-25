@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Debug Mapa</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v8.2.0/ol.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        #info {
+            background: #f0f0f0;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        #map {
+            width: 800px;
+            height: 600px;
+            border: 3px solid red;
+            background: yellow;
+        }
+    </style>
+</head>
+<body>
+    <h1>Debug OpenLayers</h1>
+    <div id="info">
+        <p><strong>Status:</strong> <span id="status">Carregando...</span></p>
+        <p><strong>OpenLayers:</strong> <span id="ol-version">-</span></p>
+        <p><strong>Elemento #map:</strong> <span id="map-element">-</span></p>
+        <p><strong>Mapa criado:</strong> <span id="map-created">-</span></p>
+    </div>
+
+    <div id="map"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/ol@v8.2.0/dist/ol.js"></script>
+    <script>
+        console.log('=== INÍCIO DO DEBUG ===');
+
+        // 1. Verificar se OpenLayers carregou
+        if (typeof ol !== 'undefined') {
+            document.getElementById('ol-version').textContent = 'v' + ol.VERSION + ' ✓';
+            console.log('✓ OpenLayers carregado:', ol.VERSION);
+        } else {
+            document.getElementById('ol-version').textContent = 'NÃO CARREGADO ✗';
+            console.error('✗ OpenLayers NÃO carregado!');
+        }
+
+        // 2. Verificar elemento
+        const mapEl = document.getElementById('map');
+        if (mapEl) {
+            document.getElementById('map-element').textContent = 'Encontrado ✓';
+            console.log('✓ Elemento #map encontrado:', mapEl);
+            console.log('  - offsetWidth:', mapEl.offsetWidth);
+            console.log('  - offsetHeight:', mapEl.offsetHeight);
+        } else {
+            document.getElementById('map-element').textContent = 'NÃO ENCONTRADO ✗';
+            console.error('✗ Elemento #map NÃO encontrado!');
+        }
+
+        // 3. Criar mapa
+        try {
+            console.log('Criando mapa...');
+
+            const map = new ol.Map({
+                target: 'map',
+                layers: [
+                    new ol.layer.Tile({
+                        source: new ol.source.OSM()
+                    })
+                ],
+                view: new ol.View({
+                    center: [0, 0],
+                    zoom: 2
+                })
+            });
+
+            document.getElementById('map-created').textContent = 'SIM ✓';
+            document.getElementById('status').textContent = 'Mapa criado com sucesso!';
+            document.getElementById('status').style.color = 'green';
+            console.log('✓ Mapa criado:', map);
+
+            // Forçar atualização
+            setTimeout(() => {
+                map.updateSize();
+                console.log('Mapa atualizado');
+            }, 100);
+
+        } catch (error) {
+            document.getElementById('map-created').textContent = 'ERRO ✗';
+            document.getElementById('status').textContent = 'ERRO: ' + error.message;
+            document.getElementById('status').style.color = 'red';
+            console.error('✗ Erro ao criar mapa:', error);
+        }
+
+        console.log('=== FIM DO DEBUG ===');
+    </script>
+</body>
+</html>

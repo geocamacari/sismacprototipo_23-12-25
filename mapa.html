@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Interativo | SISMAC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+
+    <!-- OpenLayers CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v8.2.0/ol.css">
+
+    <style>
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: calc(100vh - 200px);
+            min-height: 600px;
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+        }
+
+        /* Popup do OpenLayers */
+        .ol-popup {
+            position: absolute;
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #cccccc;
+            bottom: 12px;
+            left: -50px;
+            min-width: 250px;
+        }
+        .ol-popup:after, .ol-popup:before {
+            top: 100%;
+            border: solid transparent;
+            content: " ";
+            height: 0;
+            width: 0;
+            position: absolute;
+            pointer-events: none;
+        }
+        .ol-popup:after {
+            border-top-color: white;
+            border-width: 10px;
+            left: 48px;
+            margin-left: -10px;
+        }
+        .ol-popup:before {
+            border-top-color: #cccccc;
+            border-width: 11px;
+            left: 48px;
+            margin-left: -11px;
+        }
+        .ol-popup-closer {
+            text-decoration: none;
+            position: absolute;
+            top: 5px;
+            right: 8px;
+            color: #666;
+        }
+        .ol-popup-closer:after {
+            content: "✖";
+        }
+
+        /* Customização dos controles OpenLayers - Estilo SEDUR */
+        .ol-control button {
+            background-color: #ffdbfe !important;
+            color: #000000 !important;
+            border: none !important;
+            border-radius: 0px !important;
+        }
+        .ol-control button:hover {
+            background-color: #ffdbfe !important;
+            opacity: 0.7;
+        }
+
+        .layer-panel {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            max-height: calc(100% - 40px);
+            overflow-y: auto;
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-globe-americas"></i> SISMAC
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="mapa.html">Mapa Interativo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="transparencia.html">Transparência</a></li>
+                    <li class="nav-item"><a class="btn btn-primary-custom ms-2" href="login.html">Área Restrita</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header py-4">
+        <div class="container-fluid">
+            <h1><i class="bi bi-pin-map"></i> Mapa Interativo do SISMAC</h1>
+            <p class="lead mb-0">Visualização georreferenciada de dados ambientais e urbanos</p>
+        </div>
+    </div>
+
+    <div class="container-fluid px-4 mb-5">
+        <!-- Map Container -->
+        <div class="map-container">
+            <!-- Layer Control Panel -->
+            <div class="layer-panel">
+                <h5 class="mb-3"><i class="bi bi-layers"></i> Camadas</h5>
+
+                <div class="accordion accordion-flush" id="layersAccordion">
+                <!-- Camadas Base -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#camadasBase">
+                            <i class="bi bi-map"></i> <span class="ms-2">Camadas Base</span>
+                        </button>
+                    </h2>
+                    <div id="camadasBase" class="accordion-collapse collapse" data-bs-parent="#layersAccordion">
+                        <div class="accordion-body">
+                            <div class="form-check">
+                                <input class="form-check-input layer-toggle" type="checkbox" id="layer-limites" data-layer="0" checked>
+                                <label class="form-check-label" for="layer-limites">Limites Municipais</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input layer-toggle" type="checkbox" id="layer-bairros" data-layer="1">
+                                <label class="form-check-label" for="layer-bairros">Bairros</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input layer-toggle" type="checkbox" id="layer-logradouros" data-layer="2">
+                                <label class="form-check-label" for="layer-logradouros">Logradouros</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input layer-toggle" type="checkbox" id="layer-hidrografia" data-layer="3">
+                                <label class="form-check-label" for="layer-hidrografia">Hidrografia</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Áreas Protegidas -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#areasProtegidas">
+                            <i class="bi bi-tree"></i> <span class="ms-2">Áreas Protegidas</span>
+                        </button>
+                    </h2>
+                    <div id="areasProtegidas" class="accordion-collapse collapse" data-bs-parent="#layersAccordion">
+                        <div class="accordion-body">
+                            <div class="form-check">
+                                <input class="form-check-input layer-toggle" type="checkbox" id="layer-app" data-layer="4">
+                                <label class="form-check-label" for="layer-app">APP</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input layer-toggle" type="checkbox" id="layer-uc" data-layer="5">
+                                <label class="form-check-label" for="layer-uc">Unidades de Conservação</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input layer-toggle" type="checkbox" id="layer-areasverdes" data-layer="6">
+                                <label class="form-check-label" for="layer-areasverdes">Áreas Verdes</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Licenciamento -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#licenciamento">
+                            <i class="bi bi-file-earmark-check"></i> <span class="ms-2">Licenciamento</span>
+                        </button>
+                    </h2>
+                    <div id="licenciamento" class="accordion-collapse collapse" data-bs-parent="#layersAccordion">
+                        <div class="accordion-body">
+                            <div class="form-check">
+                                <input class="form-check-input layer-toggle" type="checkbox" id="layer-empreendimentos" data-layer="7">
+                                <label class="form-check-label" for="layer-empreendimentos">Empreendimentos</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input layer-toggle" type="checkbox" id="layer-licencas" data-layer="8">
+                                <label class="form-check-label" for="layer-licencas">Licenças Ativas</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fiscalização -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fiscalizacao">
+                            <i class="bi bi-shield-check"></i> <span class="ms-2">Fiscalização</span>
+                        </button>
+                    </h2>
+                    <div id="fiscalizacao" class="accordion-collapse collapse" data-bs-parent="#layersAccordion">
+                        <div class="accordion-body">
+                            <div class="form-check">
+                                <input class="form-check-input layer-toggle" type="checkbox" id="layer-fiscalizacoes" data-layer="9">
+                                <label class="form-check-label" for="layer-fiscalizacoes">Fiscalizações</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input layer-toggle" type="checkbox" id="layer-autos" data-layer="10">
+                                <label class="form-check-label" for="layer-autos">Autos de Infração</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Poluição -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#poluicao">
+                            <i class="bi bi-exclamation-triangle"></i> <span class="ms-2">Poluição</span>
+                        </button>
+                    </h2>
+                    <div id="poluicao" class="accordion-collapse collapse" data-bs-parent="#layersAccordion">
+                        <div class="accordion-body">
+                            <div class="form-check">
+                                <input class="form-check-input layer-toggle" type="checkbox" id="layer-fontespoluicao" data-layer="11">
+                                <label class="form-check-label" for="layer-fontespoluicao">Fontes de Poluição</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-3">
+
+            <h6>Opacidade</h6>
+            <input type="range" class="form-range" min="0" max="100" value="80" id="opacitySlider">
+        </div>
+
+            <!-- Mapa OpenLayers -->
+            <div id="map"></div>
+
+            <!-- Popup para informações -->
+            <div id="popup" class="ol-popup">
+                <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+                <div id="popup-content"></div>
+            </div>
+        </div>
+
+        <!-- Map Legend -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="info-card">
+                    <h5><i class="bi bi-info-circle"></i> Legenda</h5>
+                    <div class="row g-3 mt-2">
+                        <div class="col-md-3">
+                            <span class="badge" style="background-color: #4CAF50; width: 30px; height: 15px;"></span>
+                            <span class="ms-2">Áreas Protegidas</span>
+                        </div>
+                        <div class="col-md-3">
+                            <span class="badge" style="background-color: #2196F3; width: 30px; height: 15px;"></span>
+                            <span class="ms-2">Recursos Hídricos</span>
+                        </div>
+                        <div class="col-md-3">
+                            <span class="badge" style="background-color: #FF9800; width: 30px; height: 15px;"></span>
+                            <span class="ms-2">Empreendimentos</span>
+                        </div>
+                        <div class="col-md-3">
+                            <span class="badge" style="background-color: #F44336; width: 30px; height: 15px;"></span>
+                            <span class="ms-2">Áreas de Risco</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Tools -->
+        <div class="row mt-4">
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <i class="bi bi-search" style="font-size: 2rem; color: var(--primary-color);"></i>
+                        <h6 class="mt-2">Buscar Endereço</h6>
+                        <p class="small text-muted">Localize qualquer endereço no mapa</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <i class="bi bi-rulers" style="font-size: 2rem; color: var(--primary-color);"></i>
+                        <h6 class="mt-2">Medições</h6>
+                        <p class="small text-muted">Medir áreas e distâncias</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <i class="bi bi-printer" style="font-size: 2rem; color: var(--primary-color);"></i>
+                        <h6 class="mt-2">Imprimir</h6>
+                        <p class="small text-muted">Gerar PDF do mapa atual</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <i class="bi bi-share" style="font-size: 2rem; color: var(--primary-color);"></i>
+                        <h6 class="mt-2">Compartilhar</h6>
+                        <p class="small text-muted">Gerar link do mapa</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="bi bi-globe-americas"></i> SISMAC</h5>
+                    <p>Sistema Municipal de Monitoramento Ambiental de Camaçari</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Links Rápidos</h5>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="transparencia.html">Transparência</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contato</h5>
+                    <ul>
+                        <li><i class="bi bi-envelope"></i> contato@sismac.gov.br</li>
+                    </ul>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.3);">
+            <div class="text-center">
+                <p>&copy; 2025 SISMAC - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- OpenLayers JS -->
+    <script src="https://cdn.jsdelivr.net/npm/ol@v8.2.0/dist/ol.js"></script>
+
+    <!-- Script do Mapa SISMAC -->
+    <script src="assets/js/mapa-openlayers.js"></script>
+</body>
+</html>

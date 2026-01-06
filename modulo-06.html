@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 6 - Inventário de Fontes de Poluição | SISMAC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+
+    <!-- OpenLayers CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v8.2.0/ol.css">
+
+    <style>
+        /* OpenLayers Map Styling */
+        .map-container {
+            position: relative;
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .map-container > div {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Pink controls matching SEDUR-PMC style */
+        .ol-control button {
+            background-color: #ffdbfe !important;
+            color: #000000 !important;
+            border-radius: 0px !important;
+        }
+
+        .ol-control button:hover {
+            background-color: #ffdbfe !important;
+            opacity: 0.7;
+        }
+
+        .ol-attribution {
+            background-color: rgba(255, 219, 254, 0.8) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-globe-americas"></i> SISMAC</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mapa.html">Mapa Interativo</a></li>
+                    <li class="nav-item"><a class="btn btn-primary-custom ms-2" href="login.html">Área Restrita</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+                    <li class="breadcrumb-item active">Módulo 6</li>
+                </ol>
+            </nav>
+            <h1><i class="bi bi-exclamation-triangle"></i> Módulo 6: Inventário de Fontes de Poluição</h1>
+            <p class="lead">Cadastro e monitoramento de fontes poluidoras e estudos de dispersão</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="sidebar-nav">
+                    <h5 class="mb-3">Navegação</h5>
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="#visao-geral">Visão Geral</a>
+                        <a class="nav-link" href="#fontes">Fontes de Poluição</a>
+                        <a class="nav-link" href="#dispersao">Estudos de Dispersão</a>
+                        <a class="nav-link" href="#monitoramento">Monitoramento</a>
+                        <a class="nav-link" href="#mapas">Mapas de Poluição</a>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <section id="visao-geral" class="mb-5">
+                    <h2 class="section-title">Visão Geral</h2>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-value">238</div>
+                                <div class="stat-label">Fontes Cadastradas</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-value">45</div>
+                                <div class="stat-label">Fontes Monitoradas</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-value">12</div>
+                                <div class="stat-label">Estudos de Dispersão</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div class="stat-value">3</div>
+                                <div class="stat-label">Áreas Contaminadas</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <p>O Inventário de Fontes de Poluição identifica, cadastra e monitora atividades potencialmente poluidoras, analisando seus impactos na qualidade ambiental do município.</p>
+
+                        <h4 class="mt-4">Tipos de Poluição Monitorados</h4>
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <i class="bi bi-cloud-fog" style="font-size: 2rem; color: #666;"></i>
+                                    <h6 class="mt-2">Poluição Atmosférica</h6>
+                                    <p class="small mb-0">Emissões gasosas e particulados</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <i class="bi bi-droplet" style="font-size: 2rem; color: #2196F3;"></i>
+                                    <h6 class="mt-2">Poluição Hídrica</h6>
+                                    <p class="small mb-0">Efluentes e descartes</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <i class="bi bi-gear" style="font-size: 2rem; color: #795548;"></i>
+                                    <h6 class="mt-2">Poluição Sonora</h6>
+                                    <p class="small mb-0">Ruído ambiental</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="fontes" class="mb-5">
+                    <h2 class="section-title">Fontes de Poluição</h2>
+
+                    <div class="info-card mb-4">
+                        <h4>Classificação das Fontes</h4>
+
+                        <div class="accordion mt-3" id="fontesAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#fontes-industriais">
+                                        <i class="bi bi-building me-2"></i> Fontes Industriais
+                                    </button>
+                                </h2>
+                                <div id="fontes-industriais" class="accordion-collapse collapse show" data-bs-parent="#fontesAccordion">
+                                    <div class="accordion-body">
+                                        <p><strong>Total:</strong> 85 indústrias cadastradas</p>
+                                        <div class="table-responsive">
+                                            <table class="table table-custom">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Atividade</th>
+                                                        <th>Quantidade</th>
+                                                        <th>Potencial Poluidor</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>Metalúrgica</td>
+                                                        <td>12</td>
+                                                        <td><span class="badge bg-danger">Alto</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Química</td>
+                                                        <td>8</td>
+                                                        <td><span class="badge bg-danger">Alto</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Alimentícia</td>
+                                                        <td>25</td>
+                                                        <td><span class="badge bg-warning">Médio</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Têxtil</td>
+                                                        <td>18</td>
+                                                        <td><span class="badge bg-warning">Médio</span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Outras</td>
+                                                        <td>22</td>
+                                                        <td><span class="badge bg-info">Baixo/Médio</span></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fontes-servicos">
+                                        <i class="bi bi-shop me-2"></i> Serviços e Comércio
+                                    </button>
+                                </h2>
+                                <div id="fontes-servicos" class="accordion-collapse collapse" data-bs-parent="#fontesAccordion">
+                                    <div class="accordion-body">
+                                        <p><strong>Total:</strong> 95 estabelecimentos</p>
+                                        <ul class="feature-list">
+                                            <li>Postos de combustível: 28</li>
+                                            <li>Oficinas mecânicas: 32</li>
+                                            <li>Lava-jatos: 15</li>
+                                            <li>Restaurantes e bares: 20</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fontes-veiculos">
+                                        <i class="bi bi-car-front me-2"></i> Fontes Móveis (Veículos)
+                                    </button>
+                                </h2>
+                                <div id="fontes-veiculos" class="accordion-collapse collapse" data-bs-parent="#fontesAccordion">
+                                    <div class="accordion-body">
+                                        <p><strong>Frota municipal:</strong> 45.000 veículos</p>
+                                        <ul class="feature-list">
+                                            <li>Veículos leves: 38.500 (85%)</li>
+                                            <li>Veículos pesados: 4.200 (9%)</li>
+                                            <li>Motocicletas: 2.300 (6%)</li>
+                                        </ul>
+                                        <p class="mt-3"><strong>Estimativa de emissões:</strong> 12.500 ton CO₂/ano</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fontes-residuos">
+                                        <i class="bi bi-trash me-2"></i> Gestão de Resíduos
+                                    </button>
+                                </h2>
+                                <div id="fontes-residuos" class="accordion-collapse collapse" data-bs-parent="#fontesAccordion">
+                                    <div class="accordion-body">
+                                        <ul class="feature-list">
+                                            <li>Aterro sanitário municipal: 1</li>
+                                            <li>Estação de transbordo: 2</li>
+                                            <li>Central de reciclagem: 3</li>
+                                            <li>Ecopontos: 15</li>
+                                        </ul>
+                                        <p class="mt-3"><strong>Volume tratado:</strong> 450 ton/dia</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fontes-agropecuaria">
+                                        <i class="bi bi-flower3 me-2"></i> Atividades Agropecuárias
+                                    </button>
+                                </h2>
+                                <div id="fontes-agropecuaria" class="accordion-collapse collapse" data-bs-parent="#fontesAccordion">
+                                    <div class="accordion-body">
+                                        <p><strong>Total:</strong> 58 propriedades rurais</p>
+                                        <ul class="feature-list">
+                                            <li>Criação de animais: 32 propriedades</li>
+                                            <li>Agricultura intensiva: 18 propriedades</li>
+                                            <li>Silvicultura: 8 propriedades</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>Dados Cadastrados para Cada Fonte</h4>
+                        <ul class="feature-list">
+                            <li>Localização georreferenciada (coordenadas GPS)</li>
+                            <li>Tipo de atividade e processo produtivo</li>
+                            <li>Tipos de poluentes emitidos</li>
+                            <li>Estimativa de carga poluidora</li>
+                            <li>Sistemas de controle instalados</li>
+                            <li>Licenças ambientais vigentes</li>
+                            <li>Histórico de não conformidades</li>
+                            <li>Relatórios de monitoramento</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="dispersao" class="mb-5">
+                    <h2 class="section-title">Estudos de Dispersão Atmosférica</h2>
+
+                    <div class="info-card mb-4">
+                        <h4>Modelagem de Dispersão</h4>
+                        <p>Simulação da dispersão de poluentes atmosféricos utilizando modelos matemáticos validados.</p>
+
+                        <h5 class="mt-4">Estudos Realizados</h5>
+                        <div class="table-responsive">
+                            <table class="table table-custom">
+                                <thead>
+                                    <tr>
+                                        <th>Empreendimento</th>
+                                        <th>Poluente</th>
+                                        <th>Modelo Utilizado</th>
+                                        <th>Situação</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Indústria Metalúrgica A</td>
+                                        <td>MP10, MP2.5</td>
+                                        <td>AERMOD</td>
+                                        <td><span class="badge bg-success">Aprovado</span></td>
+                                        <td><button class="btn btn-sm btn-primary-custom">Ver Estudo</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Indústria Química B</td>
+                                        <td>SOx, NOx</td>
+                                        <td>CALPUFF</td>
+                                        <td><span class="badge bg-warning">Em análise</span></td>
+                                        <td><button class="btn btn-sm btn-primary-custom">Ver Estudo</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Indústria Cerâmica C</td>
+                                        <td>MP10, CO</td>
+                                        <td>AERMOD</td>
+                                        <td><span class="badge bg-success">Aprovado</span></td>
+                                        <td><button class="btn btn-sm btn-primary-custom">Ver Estudo</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h5 class="mt-4">Parâmetros Analisados</h5>
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-6">
+                                <ul class="feature-list">
+                                    <li>Concentração máxima de poluentes</li>
+                                    <li>Área de influência da pluma</li>
+                                    <li>Pontos receptores sensíveis</li>
+                                    <li>Condições meteorológicas</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="feature-list">
+                                    <li>Rosa dos ventos predominante</li>
+                                    <li>Topografia do terreno</li>
+                                    <li>Uso e ocupação do solo</li>
+                                    <li>Padrões de qualidade do ar</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>Importação de Relatórios de Monitoramento</h4>
+                        <p>Sistema permite importar dados de monitoramento ambiental nos formatos GeoJSON e CSV.</p>
+
+                        <div class="row g-3 mt-3">
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h6><i class="bi bi-file-earmark-code"></i> Formato GeoJSON</h6>
+                                        <p class="small">Dados georreferenciados de pontos de monitoramento com concentrações de poluentes</p>
+                                        <button class="btn btn-sm btn-primary-custom">
+                                            <i class="bi bi-upload"></i> Upload GeoJSON
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h6><i class="bi bi-file-earmark-spreadsheet"></i> Formato CSV</h6>
+                                        <p class="small">Planilhas com séries temporais de medições de qualidade do ar e água</p>
+                                        <button class="btn btn-sm btn-primary-custom">
+                                            <i class="bi bi-upload"></i> Upload CSV
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="monitoramento" class="mb-5">
+                    <h2 class="section-title">Monitoramento da Qualidade Ambiental</h2>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5><i class="bi bi-wind"></i> Qualidade do Ar</h5>
+                                    <p><strong>8 estações de monitoramento</strong></p>
+
+                                    <h6 class="mt-3">Parâmetros Monitorados</h6>
+                                    <div class="mt-2">
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span>MP10:</span>
+                                            <span class="badge bg-success">35 µg/m³ - Boa</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span>MP2.5:</span>
+                                            <span class="badge bg-success">18 µg/m³ - Boa</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span>O₃:</span>
+                                            <span class="badge bg-warning">85 µg/m³ - Moderada</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span>CO:</span>
+                                            <span class="badge bg-success">1.2 ppm - Boa</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span>NO₂:</span>
+                                            <span class="badge bg-success">42 µg/m³ - Boa</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span>SO₂:</span>
+                                            <span class="badge bg-success">8 µg/m³ - Boa</span>
+                                        </div>
+                                    </div>
+
+                                    <a href="#" class="btn btn-primary-custom w-100 mt-3">Ver Histórico</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5><i class="bi bi-water"></i> Qualidade da Água</h5>
+                                    <p><strong>15 pontos de monitoramento</strong></p>
+
+                                    <h6 class="mt-3">Principais Indicadores</h6>
+                                    <div class="mt-2">
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span>IQA Médio:</span>
+                                            <span class="badge bg-success">78 - Boa</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span>DBO:</span>
+                                            <span class="badge bg-success">3.2 mg/L - Adequado</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span>OD:</span>
+                                            <span class="badge bg-success">6.8 mg/L - Bom</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span>Coliformes:</span>
+                                            <span class="badge bg-warning">850 NMP - Moderado</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span>Turbidez:</span>
+                                            <span class="badge bg-success">12 UNT - Adequada</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span>pH:</span>
+                                            <span class="badge bg-success">7.2 - Neutro</span>
+                                        </div>
+                                    </div>
+
+                                    <a href="#" class="btn btn-primary-custom w-100 mt-3">Ver Histórico</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>Programa de Automonitoramento</h4>
+                        <p>Empreendimentos de alto potencial poluidor devem realizar automonitoramento periódico e enviar relatórios ao órgão ambiental.</p>
+
+                        <div class="row g-3 mt-3">
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <h3 class="text-primary">45</h3>
+                                    <p class="mb-0">Empresas obrigadas</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <h3 class="text-success">42</h3>
+                                    <p class="mb-0">Relatórios recebidos</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <h3 class="text-warning">3</h3>
+                                    <p class="mb-0">Pendentes</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="mapas" class="mb-5">
+                    <h2 class="section-title">Mapas de Intensidade de Poluição</h2>
+
+                    <div class="row g-4">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5><i class="bi bi-map"></i> Mapa de Calor - Concentração de Poluentes</h5>
+                                    <div class="map-container" style="height: 400px;">
+                                        <div id="map-poluicao"></div>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <h6>Legenda de Intensidade:</h6>
+                                        <div class="d-flex gap-2 align-items-center">
+                                            <span style="display: inline-block; width: 40px; height: 20px; background: #4CAF50;"></span>
+                                            <span class="small">Baixa</span>
+                                            <span style="display: inline-block; width: 40px; height: 20px; background: #FFEB3B;"></span>
+                                            <span class="small">Moderada</span>
+                                            <span style="display: inline-block; width: 40px; height: 20px; background: #FF9800;"></span>
+                                            <span class="small">Alta</span>
+                                            <span style="display: inline-block; width: 40px; height: 20px; background: #F44336;"></span>
+                                            <span class="small">Muito Alta</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6><i class="bi bi-pin-map-fill"></i> Mapa de Fontes Poluidoras</h6>
+                                    <p class="small">Visualização de todas as fontes cadastradas por categoria</p>
+                                    <a href="mapa.html" class="btn btn-secondary-custom w-100">Ver Mapa</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6><i class="bi bi-cone-striped"></i> Áreas Contaminadas</h6>
+                                    <p class="small">Localização de áreas com contaminação de solo ou água subterrânea</p>
+                                    <a href="mapa.html" class="btn btn-secondary-custom w-100">Ver Mapa</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="bi bi-globe-americas"></i> SISMAC</h5>
+                    <p>Sistema Municipal de Monitoramento Ambiental de Camaçari</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Links Rápidos</h5>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="transparencia.html">Transparência</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contato</h5>
+                    <ul>
+                        <li><i class="bi bi-envelope"></i> contato@sismac.gov.br</li>
+                    </ul>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.3);">
+            <div class="text-center">
+                <p>&copy; 2025 SISMAC - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- OpenLayers JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/ol@v8.2.0/dist/ol.js"></script>
+    <script>
+        // Initialize pollution sources map
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🗺️ Iniciando mapa do Módulo 6 - Inventário de Fontes de Poluição...');
+
+            const mapElement = document.getElementById('map-poluicao');
+            if (!mapElement) {
+                console.error('✗ Elemento #map-poluicao não encontrado');
+                return;
+            }
+
+            try {
+                const map = new ol.Map({
+                    target: 'map-poluicao',
+                    layers: [
+                        new ol.layer.Tile({
+                            source: new ol.source.OSM()
+                        })
+                    ],
+                    view: new ol.View({
+                        center: ol.proj.fromLonLat([-38.324, -12.7]), // Camaçari, BA
+                        zoom: 12
+                    })
+                });
+
+                console.log('✓ Mapa de poluição criado com sucesso!');
+
+                // Force render
+                setTimeout(() => {
+                    map.updateSize();
+                    console.log('✓ Tamanho do mapa atualizado');
+                }, 100);
+
+                // Expose globally
+                window.sismacMapPoluicao = map;
+
+            } catch (error) {
+                console.error('✗ Erro ao criar mapa:', error);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 1 - Geodados Ambientais e Urbanos | SISMAC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+
+    <!-- OpenLayers CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v8.2.0/ol.css">
+
+    <style>
+        /* OpenLayers Map Styling */
+        #map {
+            width: 100%;
+            height: 100%;
+            min-height: 500px;
+            border-radius: 8px;
+        }
+
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* Pink controls matching SEDUR-PMC style */
+        .ol-control button {
+            background-color: #ffdbfe !important;
+            color: #000000 !important;
+            border-radius: 0px !important;
+        }
+
+        .ol-control button:hover {
+            background-color: #ffdbfe !important;
+            opacity: 0.7;
+        }
+
+        .ol-attribution {
+            background-color: rgba(255, 219, 254, 0.8) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-globe-americas"></i> SISMAC
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Início</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" id="modulosDropdown" role="button" data-bs-toggle="dropdown">
+                            Módulos
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item active" href="modulo-01.html">Geodados Ambientais</a></li>
+                            <li><a class="dropdown-item" href="modulo-02.html">Licenciamento Ambiental</a></li>
+                            <li><a class="dropdown-item" href="modulo-03.html">Áreas Protegidas</a></li>
+                            <li><a class="dropdown-item" href="modulo-04.html">Águas e Saneamento</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="mapa.html">Mapa Interativo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary-custom ms-2" href="login.html">Área Restrita</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+                    <li class="breadcrumb-item active">Módulo 1</li>
+                </ol>
+            </nav>
+            <h1><i class="bi bi-globe"></i> Módulo 1: Geodados Ambientais e Urbanos</h1>
+            <p class="lead">Portal de informações georreferenciadas com consolidação de dados ambientais e urbanos</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3">
+                <div class="sidebar-nav">
+                    <h5 class="mb-3">Navegação</h5>
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="#visao-geral">Visão Geral</a>
+                        <a class="nav-link" href="#funcionalidades">Funcionalidades</a>
+                        <a class="nav-link" href="#camadas">Camadas de Dados</a>
+                        <a class="nav-link" href="#mapa">Mapa Interativo</a>
+                        <a class="nav-link" href="#acesso">Acesso Público</a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="col-lg-9">
+                <!-- Visão Geral -->
+                <section id="visao-geral" class="mb-5">
+                    <h2 class="section-title">Visão Geral</h2>
+                    <div class="info-card">
+                        <p>O Módulo de Geodados Ambientais e Urbanos é o núcleo central do SISMAC, funcionando como um portal de informações baseado em SIG/GIS que consolida dados geoespaciais de todos os módulos do sistema.</p>
+
+                        <h4 class="mt-4">Objetivos Principais</h4>
+                        <ul>
+                            <li>Consolidar dados geoespaciais em repositório centralizado</li>
+                            <li>Disponibilizar informações em mapas, gráficos e tabelas interativas</li>
+                            <li>Integrar dados de recursos naturais, hídricos e áreas protegidas</li>
+                            <li>Permitir análise espacial e exportação de dados</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Funcionalidades -->
+                <section id="funcionalidades" class="mb-5">
+                    <h2 class="section-title">Funcionalidades</h2>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5><i class="bi bi-map text-primary"></i> Mapas Interativos</h5>
+                                    <ul class="feature-list">
+                                        <li>Visualização de múltiplas camadas</li>
+                                        <li>Zoom e navegação</li>
+                                        <li>Consultas espaciais</li>
+                                        <li>Medição de áreas e distâncias</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5><i class="bi bi-upload text-success"></i> Importação/Exportação</h5>
+                                    <ul class="feature-list">
+                                        <li>Importar dados geoespaciais</li>
+                                        <li>Formatos: Shapefile, GeoJSON, KML</li>
+                                        <li>Exportar camadas selecionadas</li>
+                                        <li>Validação de dados</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5><i class="bi bi-database text-info"></i> Gestão de Dados</h5>
+                                    <ul class="feature-list">
+                                        <li>Cadastrar informações georreferenciadas</li>
+                                        <li>Alterar e apagar dados</li>
+                                        <li>Versionamento de camadas</li>
+                                        <li>Controle de acesso</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5><i class="bi bi-link-45deg text-warning"></i> Fontes Externas</h5>
+                                    <ul class="feature-list">
+                                        <li>Conectar fontes externas de dados</li>
+                                        <li>Serviços WMS/WFS</li>
+                                        <li>APIs de terceiros</li>
+                                        <li>Sincronização automática</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Camadas de Dados -->
+                <section id="camadas" class="mb-5">
+                    <h2 class="section-title">Camadas de Dados Disponíveis</h2>
+
+                    <div class="accordion" id="camadasAccordion">
+                        <!-- Camadas Base -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#camadasBase">
+                                    Camadas Base
+                                </button>
+                            </h2>
+                            <div id="camadasBase" class="accordion-collapse collapse show" data-bs-parent="#camadasAccordion">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>Limites Municipais</li>
+                                        <li>Limites Distritais</li>
+                                        <li>Limites de Bairros</li>
+                                        <li>Logradouros</li>
+                                        <li>Unidades Imobiliárias</li>
+                                        <li>Zoneamento Urbanístico</li>
+                                        <li>Altimetria</li>
+                                        <li>Hidrografia</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recursos Naturais -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#recursosNaturais">
+                                    Recursos Naturais
+                                </button>
+                            </h2>
+                            <div id="recursosNaturais" class="accordion-collapse collapse" data-bs-parent="#camadasAccordion">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>Vegetação</li>
+                                        <li>Cobertura Vegetal</li>
+                                        <li>Mata Atlântica</li>
+                                        <li>Recarga Hídrica</li>
+                                        <li>Nascentes</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Áreas Protegidas -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#areasProtegidas">
+                                    Áreas Protegidas
+                                </button>
+                            </h2>
+                            <div id="areasProtegidas" class="accordion-collapse collapse" data-bs-parent="#camadasAccordion">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>APP (Áreas de Preservação Permanente)</li>
+                                        <li>UC - APA (Área de Proteção Ambiental)</li>
+                                        <li>UC - RPPN (Reserva Particular)</li>
+                                        <li>UC - Parques</li>
+                                        <li>ARIE (Área de Relevante Interesse Ecológico)</li>
+                                        <li>Áreas Verdes de Parcelamentos</li>
+                                        <li>SAVAM</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Licenciamento -->
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#licenciamento">
+                                    Licenciamento Ambiental
+                                </button>
+                            </h2>
+                            <div id="licenciamento" class="accordion-collapse collapse" data-bs-parent="#camadasAccordion">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>Empreendimentos Licenciados</li>
+                                        <li>Licenças Ambientais</li>
+                                        <li>Condicionantes</li>
+                                        <li>Atividades Potencialmente Poluidoras</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Mapa Preview -->
+                <section id="mapa" class="mb-5">
+                    <h2 class="section-title">Mapa Interativo - Geodados Ambientais</h2>
+                    <div class="map-container">
+                        <div id="map"></div>
+                    </div>
+                    <div class="mt-3">
+                        <a href="mapa.html" class="btn btn-primary-custom">Acessar Mapa Completo</a>
+                    </div>
+                </section>
+
+                <!-- Acesso Público -->
+                <section id="acesso" class="mb-5">
+                    <h2 class="section-title">Acesso Público</h2>
+                    <div class="info-card">
+                        <h4>Funcionalidades Públicas</h4>
+                        <p>Cidadãos podem acessar sem autenticação:</p>
+                        <ul class="feature-list">
+                            <li>Visualizar mapas públicos</li>
+                            <li>Consultar dados ambientais</li>
+                            <li>Ler notícias e programas da SEDUR</li>
+                            <li>Acessar CMAPD</li>
+                        </ul>
+
+                        <h4 class="mt-4">Funcionalidades Autenticadas</h4>
+                        <p>Internautas autenticados podem:</p>
+                        <ul class="feature-list">
+                            <li>Acompanhar processos administrativos</li>
+                            <li>Acompanhar processos fiscais</li>
+                            <li>Verificar situação de licenças</li>
+                            <li>Cadastrar e visualizar CMAPD</li>
+                        </ul>
+
+                        <div class="mt-4">
+                            <a href="login.html" class="btn btn-primary-custom">Fazer Login</a>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="bi bi-globe-americas"></i> SISMAC</h5>
+                    <p>Sistema Municipal de Monitoramento Ambiental de Camaçari</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Links Rápidos</h5>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="mapa.html">Mapa Interativo</a></li>
+                        <li><a href="transparencia.html">Transparência</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contato</h5>
+                    <ul>
+                        <li><i class="bi bi-envelope"></i> contato@sismac.gov.br</li>
+                        <li><i class="bi bi-telephone"></i> (00) 0000-0000</li>
+                    </ul>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.3);">
+            <div class="text-center">
+                <p>&copy; 2025 SISMAC - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- OpenLayers JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/ol@v8.2.0/dist/ol.js"></script>
+    <script src="assets/js/mapa-openlayers.js"></script>
+</body>
+</html>

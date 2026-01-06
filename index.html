@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISMAC - Sistema Municipal de Monitoramento Ambiental de Camaçari</title>
+
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-globe-americas"></i> SISMAC
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Início</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="modulosDropdown" role="button" data-bs-toggle="dropdown">
+                            Módulos
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="modulo-01.html">Geodados Ambientais</a></li>
+                            <li><a class="dropdown-item" href="modulo-02.html">Licenciamento Ambiental</a></li>
+                            <li><a class="dropdown-item" href="modulo-03.html">Áreas Protegidas</a></li>
+                            <li><a class="dropdown-item" href="modulo-04.html">Águas e Saneamento</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#modulos">Ver todos os módulos</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="mapa.html">Mapa Interativo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="transparencia.html">Transparência</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contato.html">Contato</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary-custom ms-2" href="login.html">Área Restrita</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1>Sistema Municipal de Monitoramento Ambiental de Camaçari</h1>
+            <p class="lead">Gestão Ambiental Integrada com Tecnologia GIS/SIG</p>
+            <div class="mt-4">
+                <a href="#modulos" class="btn btn-light btn-lg me-2">Explorar Módulos</a>
+                <a href="mapa.html" class="btn btn-outline-light btn-lg">Ver Mapa</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="container mb-5">
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Módulos Integrados</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-value">150+</div>
+                    <div class="stat-label">Funcionalidades</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Georreferenciado</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-value">24/7</div>
+                    <div class="stat-label">Disponibilidade</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Features -->
+    <section class="container mb-5">
+        <h2 class="section-title">Principais Recursos</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="info-card text-center">
+                    <i class="bi bi-map module-icon text-primary"></i>
+                    <h3>Georreferenciamento</h3>
+                    <p>Sistema completo de informações geográficas com mapas interativos, camadas ambientais e análises espaciais avançadas.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-card text-center">
+                    <i class="bi bi-file-earmark-check module-icon text-success"></i>
+                    <h3>Licenciamento Digital</h3>
+                    <p>Gestão completa de licenças ambientais, condicionantes, alvarás e monitoramento de prazos automatizado.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-card text-center">
+                    <i class="bi bi-graph-up module-icon text-info"></i>
+                    <h3>Business Intelligence</h3>
+                    <p>Dashboards analíticos, indicadores ambientais e relatórios automatizados para tomada de decisão estratégica.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modules Section -->
+    <section id="modulos" class="container mb-5">
+        <h2 class="section-title">Módulos do Sistema</h2>
+        <div class="row g-4">
+
+            <!-- Módulo 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card module-card">
+                    <div class="card-header">
+                        <i class="bi bi-globe"></i> Módulo 1
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Geodados Ambientais e Urbanos</h5>
+                        <p class="card-text">Portal de informações georreferenciadas com dados sobre recursos naturais, hídricos, áreas protegidas e urbanas.</p>
+                        <ul class="feature-list">
+                            <li>Mapas interativos</li>
+                            <li>Camadas ambientais</li>
+                            <li>Dados geoespaciais</li>
+                            <li>Importação/Exportação</li>
+                        </ul>
+                        <a href="modulo-01.html" class="btn btn-primary-custom w-100 mt-3">Acessar Módulo</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulo 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card module-card">
+                    <div class="card-header">
+                        <i class="bi bi-file-earmark-text"></i> Módulo 2
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Gestão do Licenciamento Ambiental</h5>
+                        <p class="card-text">Sistema completo de gestão de licenças, condicionantes, CMAPD, PSA e integração com SIS-SEDUR.</p>
+                        <ul class="feature-list">
+                            <li>Licenças e alvarás</li>
+                            <li>Condicionantes</li>
+                            <li>TCFA e CMAPD</li>
+                            <li>Monitoramento</li>
+                        </ul>
+                        <a href="modulo-02.html" class="btn btn-primary-custom w-100 mt-3">Acessar Módulo</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulo 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card module-card">
+                    <div class="card-header">
+                        <i class="bi bi-tree"></i> Módulo 3
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Áreas Protegidas e Biodiversidade</h5>
+                        <p class="card-text">Gestão de áreas protegidas, biodiversidade, áreas verdes, arborização urbana e áreas prioritárias.</p>
+                        <ul class="feature-list">
+                            <li>Unidades de Conservação</li>
+                            <li>Áreas verdes</li>
+                            <li>Biodiversidade</li>
+                            <li>Arborização urbana</li>
+                        </ul>
+                        <a href="modulo-03.html" class="btn btn-primary-custom w-100 mt-3">Acessar Módulo</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulo 4 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card module-card">
+                    <div class="card-header">
+                        <i class="bi bi-droplet"></i> Módulo 4
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Águas e Saneamento</h5>
+                        <p class="card-text">Gestão de recursos hídricos, saneamento básico, redes de água e esgoto, drenagem e vulnerabilidades.</p>
+                        <ul class="feature-list">
+                            <li>Base hidrográfica</li>
+                            <li>Saneamento básico</li>
+                            <li>Redes de comunicação</li>
+                            <li>Vulnerabilidades</li>
+                        </ul>
+                        <a href="modulo-04.html" class="btn btn-primary-custom w-100 mt-3">Acessar Módulo</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulo 5 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card module-card">
+                    <div class="card-header">
+                        <i class="bi bi-cloud-rain"></i> Módulo 5
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Mudanças Climáticas</h5>
+                        <p class="card-text">Monitoramento de vulnerabilidades climáticas, análise de riscos e projeções de cenários críticos.</p>
+                        <ul class="feature-list">
+                            <li>Vulnerabilidade climática</li>
+                            <li>Mapas de risco</li>
+                            <li>Análise de impactos</li>
+                            <li>Cenários futuros</li>
+                        </ul>
+                        <a href="modulo-05.html" class="btn btn-primary-custom w-100 mt-3">Acessar Módulo</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulo 6 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card module-card">
+                    <div class="card-header">
+                        <i class="bi bi-exclamation-triangle"></i> Módulo 6
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Inventário de Fontes de Poluição</h5>
+                        <p class="card-text">Cadastro e monitoramento de fontes poluidoras, estudos de dispersão e mapas de intensidade.</p>
+                        <ul class="feature-list">
+                            <li>Fontes poluidoras</li>
+                            <li>Dispersão atmosférica</li>
+                            <li>Monitoramento</li>
+                            <li>Mapas de poluição</li>
+                        </ul>
+                        <a href="modulo-06.html" class="btn btn-primary-custom w-100 mt-3">Acessar Módulo</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulo 7 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card module-card">
+                    <div class="card-header">
+                        <i class="bi bi-shield-check"></i> Módulo 7
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Fiscalização Ambiental</h5>
+                        <p class="card-text">Gestão de fiscalizações, autos de infração, ocorrências ambientais e termos de compromisso.</p>
+                        <ul class="feature-list">
+                            <li>Fiscalizações</li>
+                            <li>Autos de infração</li>
+                            <li>Ocorrências</li>
+                            <li>Denúncias</li>
+                        </ul>
+                        <a href="modulo-07.html" class="btn btn-primary-custom w-100 mt-3">Acessar Módulo</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulo 8 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card module-card">
+                    <div class="card-header">
+                        <i class="bi bi-arrow-left-right"></i> Módulo 8
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Interoperabilidade e Integração</h5>
+                        <p class="card-text">Integração com sistemas externos via API, serviços WMS/WFS e importação de dados estruturados.</p>
+                        <ul class="feature-list">
+                            <li>APIs REST</li>
+                            <li>Serviços WMS/WFS</li>
+                            <li>Integração SIS-SEDUR</li>
+                            <li>Importação de dados</li>
+                        </ul>
+                        <a href="modulo-08.html" class="btn btn-primary-custom w-100 mt-3">Acessar Módulo</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulo 9 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card module-card">
+                    <div class="card-header">
+                        <i class="bi bi-megaphone"></i> Módulo 9
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Transparência e Comunicação</h5>
+                        <p class="card-text">Portal público com indicadores, mapas, relatórios e notícias sobre o meio ambiente municipal.</p>
+                        <ul class="feature-list">
+                            <li>Portal público</li>
+                            <li>Indicadores</li>
+                            <li>Notícias</li>
+                            <li>Relatórios</li>
+                        </ul>
+                        <a href="modulo-09.html" class="btn btn-primary-custom w-100 mt-3">Acessar Módulo</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulo 10 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card module-card">
+                    <div class="card-header">
+                        <i class="bi bi-book"></i> Módulo 10
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Repositório Normativo</h5>
+                        <p class="card-text">Biblioteca de legislação ambiental organizada por temas com sistema de busca avançada.</p>
+                        <ul class="feature-list">
+                            <li>Legislação ambiental</li>
+                            <li>Busca avançada</li>
+                            <li>Organização temática</li>
+                            <li>Documentos oficiais</li>
+                        </ul>
+                        <a href="modulo-10.html" class="btn btn-primary-custom w-100 mt-3">Acessar Módulo</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulo 11 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card module-card">
+                    <div class="card-header">
+                        <i class="bi bi-graph-up-arrow"></i> Módulo 11
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Business Intelligence (BI)</h5>
+                        <p class="card-text">Dashboards analíticos, indicadores automatizados e exportação de relatórios estratégicos.</p>
+                        <ul class="feature-list">
+                            <li>Dashboards</li>
+                            <li>Indicadores</li>
+                            <li>Filtros avançados</li>
+                            <li>Exportação de dados</li>
+                        </ul>
+                        <a href="modulo-11.html" class="btn btn-primary-custom w-100 mt-3">Acessar Módulo</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulo 12 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card module-card">
+                    <div class="card-header">
+                        <i class="bi bi-pin-map"></i> Módulo 12
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Geoprocessamento e Mapas</h5>
+                        <p class="card-text">Ferramentas avançadas de análise espacial, sobreposição de camadas e geração de mapas temáticos.</p>
+                        <ul class="feature-list">
+                            <li>Análise espacial</li>
+                            <li>Sobreposição</li>
+                            <li>Mapas temáticos</li>
+                            <li>Medições</li>
+                        </ul>
+                        <a href="modulo-12.html" class="btn btn-primary-custom w-100 mt-3">Acessar Módulo</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="container mb-5">
+        <div class="info-card text-center">
+            <h2>Acesse o Sistema Completo</h2>
+            <p class="lead">Faça login para acessar todas as funcionalidades do SISMAC</p>
+            <a href="login.html" class="btn btn-primary-custom btn-lg">Área Restrita</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="bi bi-globe-americas"></i> SISMAC</h5>
+                    <p>Sistema Municipal de Monitoramento Ambiental de Camaçari - Gestão Ambiental Integrada</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Links Rápidos</h5>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="mapa.html">Mapa Interativo</a></li>
+                        <li><a href="transparencia.html">Transparência</a></li>
+                        <li><a href="contato.html">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contato</h5>
+                    <ul>
+                        <li><i class="bi bi-envelope"></i> contato@sismac.gov.br</li>
+                        <li><i class="bi bi-telephone"></i> (00) 0000-0000</li>
+                        <li><i class="bi bi-geo-alt"></i> Endereço da Prefeitura</li>
+                    </ul>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.3);">
+            <div class="text-center">
+                <p>&copy; 2025 SISMAC - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

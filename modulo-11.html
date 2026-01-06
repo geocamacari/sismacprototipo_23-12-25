@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 11 - Business Intelligence | SISMAC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-globe-americas"></i> SISMAC</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mapa.html">Mapa Interativo</a></li>
+                    <li class="nav-item"><a class="btn btn-primary-custom ms-2" href="login.html">Área Restrita</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1><i class="bi bi-graph-up-arrow"></i> Módulo 11: Business Intelligence</h1>
+            <p class="lead">Dashboards analíticos e indicadores automatizados</p>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <i class="bi bi-speedometer2" style="font-size: 2rem; color: var(--primary-color);"></i>
+                    <div class="stat-value">25</div>
+                    <div class="stat-label">Dashboards Ativos</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <i class="bi bi-bar-chart" style="font-size: 2rem; color: var(--secondary-color);"></i>
+                    <div class="stat-value">120</div>
+                    <div class="stat-label">Indicadores</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <i class="bi bi-people" style="font-size: 2rem; color: var(--info-color);"></i>
+                    <div class="stat-value">45</div>
+                    <div class="stat-label">Usuários Ativos</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <i class="bi bi-download" style="font-size: 2rem; color: var(--accent-color);"></i>
+                    <div class="stat-value">1.2k</div>
+                    <div class="stat-label">Relatórios (mês)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card module-card">
+                    <div class="card-header"><i class="bi bi-file-earmark-check"></i> Licenciamento</div>
+                    <div class="card-body">
+                        <canvas id="chartLicenciamento" height="200"></canvas>
+                        <div class="mt-3">
+                            <p><strong>Indicadores Principais:</strong></p>
+                            <ul class="feature-list">
+                                <li>Tempo médio de análise: 45 dias</li>
+                                <li>Taxa de deferimento: 85%</li>
+                                <li>Licenças ativas: 1.234</li>
+                            </ul>
+                        </div>
+                        <a href="login.html" class="btn btn-primary-custom w-100 mt-3">Ver Dashboard Completo</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card module-card">
+                    <div class="card-header"><i class="bi bi-shield-check"></i> Fiscalização</div>
+                    <div class="card-body">
+                        <canvas id="chartFiscalizacao" height="200"></canvas>
+                        <div class="mt-3">
+                            <p><strong>Indicadores Principais:</strong></p>
+                            <ul class="feature-list">
+                                <li>Fiscalizações realizadas: 156</li>
+                                <li>Taxa de regularização: 78%</li>
+                                <li>Multas arrecadadas: R$ 405k</li>
+                            </ul>
+                        </div>
+                        <a href="login.html" class="btn btn-primary-custom w-100 mt-3">Ver Dashboard Completo</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card module-card">
+                    <div class="card-header"><i class="bi bi-tree"></i> Áreas Protegidas</div>
+                    <div class="card-body">
+                        <div class="row g-2">
+                            <div class="col-6 text-center p-3 bg-light rounded">
+                                <h4 class="text-success">2.450 ha</h4>
+                                <small>Área Conservada</small>
+                            </div>
+                            <div class="col-6 text-center p-3 bg-light rounded">
+                                <h4 class="text-info">32%</h4>
+                                <small>Cobertura Vegetal</small>
+                            </div>
+                        </div>
+                        <a href="login.html" class="btn btn-primary-custom w-100 mt-3">Ver Dashboard Completo</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card module-card">
+                    <div class="card-header"><i class="bi bi-droplet"></i> Recursos Hídricos</div>
+                    <div class="card-body">
+                        <div class="progress mb-2" style="height: 30px;">
+                            <div class="progress-bar bg-primary" style="width: 85%">Água: 85%</div>
+                        </div>
+                        <div class="progress" style="height: 30px;">
+                            <div class="progress-bar bg-success" style="width: 82%">Esgoto: 82%</div>
+                        </div>
+                        <a href="login.html" class="btn btn-primary-custom w-100 mt-3">Ver Dashboard Completo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-card mt-4">
+            <h3>Funcionalidades BI</h3>
+            <ul class="feature-list">
+                <li>Dashboards interativos e personalizáveis</li>
+                <li>Filtros avançados por período, região e categoria</li>
+                <li>Drill-down para análise detalhada</li>
+                <li>Exportação em PDF, Excel e imagens</li>
+                <li>Agendamento de relatórios automáticos</li>
+                <li>Alertas personalizados</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="text-center py-4">
+                <p>&copy; 2025 SISMAC - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

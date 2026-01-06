@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Área Restrita | SISMAC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+    <style>
+        .stat-card-lg {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        .activity-item {
+            border-left: 3px solid var(--primary-color);
+            padding-left: 15px;
+            margin-bottom: 15px;
+        }
+        .quick-action {
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        .quick-action:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="dashboard.html">
+                <i class="bi bi-speedometer2"></i> Dashboard - SISMAC
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="processos.html">
+                            <i class="bi bi-folder"></i> Processos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="licencas.html">
+                            <i class="bi bi-file-earmark-text"></i> Licenças
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cmapd.html">
+                            <i class="bi bi-clipboard-data"></i> CMAPD
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="mapa.html">
+                            <i class="bi bi-map"></i> Mapa
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-primary ms-2" href="index.html">
+                            <i class="bi bi-house"></i> Site Público
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1><i class="bi bi-speedometer2"></i> Dashboard - Área Restrita</h1>
+            <p class="lead">Visão geral dos seus processos, licenças e documentos ambientais</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mb-5">
+        <!-- Welcome Banner -->
+        <div class="stat-card-lg">
+            <h3><i class="bi bi-brightness-high"></i> Bem-vindo ao SISMAC!</h3>
+            <p class="mb-0">Gerencie suas informações ambientais de forma rápida e segura.</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="bi bi-folder"></i></div>
+                    <div class="stat-value">12</div>
+                    <div class="stat-label">Processos Ativos</div>
+                    <small class="text-muted">4 aguardando análise</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="bi bi-file-earmark-check"></i></div>
+                    <div class="stat-value">8</div>
+                    <div class="stat-label">Licenças Válidas</div>
+                    <small class="text-muted">2 vencem em 30 dias</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="bi bi-clipboard-data"></i></div>
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">CMAPD Cadastrados</div>
+                    <small class="text-muted">Todos regulares</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="bi bi-file-earmark-pdf"></i></div>
+                    <div class="stat-value">34</div>
+                    <div class="stat-label">Documentos</div>
+                    <small class="text-muted">8 novos este mês</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h5 class="mb-3"><i class="bi bi-lightning"></i> Ações Rápidas</h5>
+            </div>
+            <div class="col-md-3">
+                <a href="processos.html" class="text-decoration-none">
+                    <div class="card quick-action h-100 text-center">
+                        <div class="card-body">
+                            <i class="bi bi-file-earmark-plus" style="font-size: 3rem; color: var(--primary-color);"></i>
+                            <h6 class="mt-3">Novo Processo</h6>
+                            <p class="small text-muted mb-3">Iniciar processo ambiental</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a href="licencas.html" class="text-decoration-none">
+                    <div class="card quick-action h-100 text-center">
+                        <div class="card-body">
+                            <i class="bi bi-arrow-repeat" style="font-size: 3rem; color: var(--secondary-color);"></i>
+                            <h6 class="mt-3">Renovar Licença</h6>
+                            <p class="small text-muted mb-3">Solicitar renovação</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a href="cmapd.html" class="text-decoration-none">
+                    <div class="card quick-action h-100 text-center">
+                        <div class="card-body">
+                            <i class="bi bi-clipboard-check" style="font-size: 3rem; color: var(--accent-color);"></i>
+                            <h6 class="mt-3">Cadastrar CMAPD</h6>
+                            <p class="small text-muted mb-3">Nova atividade</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-3">
+                <a href="documentos.html" class="text-decoration-none">
+                    <div class="card quick-action h-100 text-center">
+                        <div class="card-body">
+                            <i class="bi bi-download" style="font-size: 3rem; color: #6c757d;"></i>
+                            <h6 class="mt-3">Meus Documentos</h6>
+                            <p class="small text-muted mb-3">Ver arquivos</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Two Columns -->
+        <div class="row">
+            <!-- Recent Activity -->
+            <div class="col-md-8">
+                <div class="card mb-4">
+                    <div class="card-header bg-white">
+                        <h6 class="mb-0"><i class="bi bi-clock-history"></i> Atividades Recentes</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="activity-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>Processo #2024-001</strong> foi atualizado
+                                    <div class="text-muted small">Status alterado para "Em análise"</div>
+                                </div>
+                                <small class="text-muted">Há 2 horas</small>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>Licença #LA-456</strong> aprovada
+                                    <div class="text-muted small">Documento disponível para download</div>
+                                </div>
+                                <small class="text-muted">Há 5 horas</small>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>CMAPD #CM-789</strong> cadastrado
+                                    <div class="text-muted small">Aguardando validação técnica</div>
+                                </div>
+                                <small class="text-muted">Ontem</small>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>Documento enviado</strong>
+                                    <div class="text-muted small">Planta baixa anexada ao processo</div>
+                                </div>
+                                <small class="text-muted">Há 2 dias</small>
+                            </div>
+                        </div>
+                        <div class="text-center mt-3">
+                            <a href="processos.html" class="btn btn-outline-primary btn-sm">Ver Todas</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications & Alerts -->
+            <div class="col-md-4">
+                <div class="card mb-4">
+                    <div class="card-header bg-white">
+                        <h6 class="mb-0"><i class="bi bi-bell"></i> Notificações <span class="badge bg-danger">3</span></h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-warning mb-2">
+                            <strong><i class="bi bi-exclamation-triangle"></i> Atenção!</strong>
+                            <p class="small mb-0">Licença #LA-123 vence em 15 dias.</p>
+                        </div>
+                        <div class="alert alert-info mb-2">
+                            <strong><i class="bi bi-info-circle"></i> Comunicado</strong>
+                            <p class="small mb-0">Nova legislação ambiental publicada.</p>
+                        </div>
+                        <div class="alert alert-success mb-0">
+                            <strong><i class="bi bi-check-circle"></i> Aprovado</strong>
+                            <p class="small mb-0">Processo #2024-005 foi deferido.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendar/Events -->
+                <div class="card">
+                    <div class="card-header bg-white">
+                        <h6 class="mb-0"><i class="bi bi-calendar-event"></i> Próximos Eventos</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <div class="d-flex">
+                                <div class="text-center me-3" style="min-width: 50px;">
+                                    <div class="fw-bold text-primary" style="font-size: 1.5rem;">15</div>
+                                    <div class="small text-muted">DEZ</div>
+                                </div>
+                                <div>
+                                    <strong>Vistoria Técnica</strong>
+                                    <div class="small text-muted">Processo #2024-001 - 14h00</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex">
+                                <div class="text-center me-3" style="min-width: 50px;">
+                                    <div class="fw-bold text-primary" style="font-size: 1.5rem;">20</div>
+                                    <div class="small text-muted">DEZ</div>
+                                </div>
+                                <div>
+                                    <strong>Prazo de Resposta</strong>
+                                    <div class="small text-muted">Condicionante LP-456</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="text-center">
+                <p>&copy; 2025 SISMAC - Sistema Municipal de Monitoramento Ambiental de Camaçari</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

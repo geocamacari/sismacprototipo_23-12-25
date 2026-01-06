@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 5 - Mudanças Climáticas | SISMAC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+
+    <!-- OpenLayers CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v8.2.0/ol.css">
+
+    <style>
+        /* OpenLayers Map Styling */
+        .map-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .map-container > div {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Pink controls matching SEDUR-PMC style */
+        .ol-control button {
+            background-color: #ffdbfe !important;
+            color: #000000 !important;
+            border-radius: 0px !important;
+        }
+
+        .ol-control button:hover {
+            background-color: #ffdbfe !important;
+            opacity: 0.7;
+        }
+
+        .ol-attribution {
+            background-color: rgba(255, 219, 254, 0.8) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-globe-americas"></i> SISMAC</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mapa.html">Mapa Interativo</a></li>
+                    <li class="nav-item"><a class="btn btn-primary-custom ms-2" href="login.html">Área Restrita</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+                    <li class="breadcrumb-item active">Módulo 5</li>
+                </ol>
+            </nav>
+            <h1><i class="bi bi-cloud-rain"></i> Módulo 5: Mudanças Climáticas</h1>
+            <p class="lead">Monitoramento de vulnerabilidades climáticas e análise de riscos</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3">
+                <div class="sidebar-nav">
+                    <h5 class="mb-3">Navegação</h5>
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="#visao-geral">Visão Geral</a>
+                        <a class="nav-link" href="#vulnerabilidade">Vulnerabilidade Climática</a>
+                        <a class="nav-link" href="#cenarios">Projeções de Cenários</a>
+                        <a class="nav-link" href="#riscos">Mapas de Risco</a>
+                        <a class="nav-link" href="#adaptacao">Adaptação e Mitigação</a>
+                        <a class="nav-link" href="#monitoramento">Monitoramento</a>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <section id="visao-geral" class="mb-5">
+                    <h2 class="section-title">Visão Geral</h2>
+
+                    <div class="alert alert-custom alert-warning">
+                        <h5><i class="bi bi-exclamation-triangle"></i> Alerta Climático</h5>
+                        <p>O município apresenta áreas de alta vulnerabilidade a eventos climáticos extremos. Ações de adaptação são prioritárias.</p>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <i class="bi bi-thermometer-high" style="font-size: 2rem; color: #F44336;"></i>
+                                <div class="stat-value">+1.8°C</div>
+                                <div class="stat-label">Aumento Temperatura</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <i class="bi bi-cloud-drizzle" style="font-size: 2rem; color: #2196F3;"></i>
+                                <div class="stat-value">-15%</div>
+                                <div class="stat-label">Redução Chuvas</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <i class="bi bi-lightning" style="font-size: 2rem; color: #FF9800;"></i>
+                                <div class="stat-value">23</div>
+                                <div class="stat-label">Eventos Extremos/Ano</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <i class="bi bi-exclamation-circle" style="font-size: 2rem; color: #F44336;"></i>
+                                <div class="stat-value">35%</div>
+                                <div class="stat-label">Área em Risco</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <p>O Módulo de Mudanças Climáticas monitora vulnerabilidades, analisa riscos e desenvolve estratégias de adaptação e mitigação aos impactos das mudanças climáticas no município.</p>
+
+                        <h4 class="mt-4">Dados Climáticos Monitorados</h4>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <ul class="feature-list">
+                                    <li>Temperatura média, mínima e máxima</li>
+                                    <li>Precipitação e regime de chuvas</li>
+                                    <li>Umidade relativa do ar</li>
+                                    <li>Eventos extremos (secas, enchentes)</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="feature-list">
+                                    <li>Ilhas de calor urbanas</li>
+                                    <li>Qualidade do ar</li>
+                                    <li>Ventos predominantes</li>
+                                    <li>Índices de conforto térmico</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="vulnerabilidade" class="mb-5">
+                    <h2 class="section-title">Vulnerabilidade Climática</h2>
+
+                    <div class="info-card mb-4">
+                        <h4>Análise de Vulnerabilidade</h4>
+                        <p>Identificação de áreas e populações mais vulneráveis aos impactos climáticos.</p>
+
+                        <h5 class="mt-4">Critérios de Avaliação</h5>
+                        <div class="accordion" id="criteriosAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#exposicao">
+                                        Exposição aos Perigos Climáticos
+                                    </button>
+                                </h2>
+                                <div id="exposicao" class="accordion-collapse collapse show" data-bs-parent="#criteriosAccordion">
+                                    <div class="accordion-body">
+                                        <ul class="feature-list">
+                                            <li>Áreas sujeitas a inundações</li>
+                                            <li>Encostas com risco de deslizamento</li>
+                                            <li>Zonas de calor extremo</li>
+                                            <li>Áreas com déficit hídrico</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sensibilidade">
+                                        Sensibilidade
+                                    </button>
+                                </h2>
+                                <div id="sensibilidade" class="accordion-collapse collapse" data-bs-parent="#criteriosAccordion">
+                                    <div class="accordion-body">
+                                        <ul class="feature-list">
+                                            <li>Densidade populacional</li>
+                                            <li>Infraestrutura crítica</li>
+                                            <li>Cobertura vegetal</li>
+                                            <li>Permeabilidade do solo</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#capacidade">
+                                        Capacidade Adaptativa
+                                    </button>
+                                </h2>
+                                <div id="capacidade" class="accordion-collapse collapse" data-bs-parent="#criteriosAccordion">
+                                    <div class="accordion-body">
+                                        <ul class="feature-list">
+                                            <li>Renda média da população</li>
+                                            <li>Acesso a serviços básicos</li>
+                                            <li>Organização comunitária</li>
+                                            <li>Sistemas de alerta e resposta</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card text-white bg-danger h-100">
+                                <div class="card-body text-center">
+                                    <h5>Vulnerabilidade Muito Alta</h5>
+                                    <p class="h2 mb-0">8 áreas</p>
+                                    <p class="small mt-2">População exposta: 12.500 hab.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-white bg-warning h-100">
+                                <div class="card-body text-center">
+                                    <h5>Vulnerabilidade Alta</h5>
+                                    <p class="h2 mb-0">15 áreas</p>
+                                    <p class="small mt-2">População exposta: 28.300 hab.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-white bg-info h-100">
+                                <div class="card-body text-center">
+                                    <h5>Vulnerabilidade Média</h5>
+                                    <p class="h2 mb-0">32 áreas</p>
+                                    <p class="small mt-2">População exposta: 45.800 hab.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="cenarios" class="mb-5">
+                    <h2 class="section-title">Projeções de Cenários Críticos</h2>
+
+                    <div class="info-card">
+                        <h4>Cenários Climáticos Futuros</h4>
+                        <p>Projeções baseadas nos modelos do IPCC para os períodos 2030, 2050 e 2100.</p>
+
+                        <div class="table-responsive mt-4">
+                            <table class="table table-custom">
+                                <thead>
+                                    <tr>
+                                        <th>Indicador</th>
+                                        <th>Atual (2024)</th>
+                                        <th>2030</th>
+                                        <th>2050</th>
+                                        <th>2100</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Temperatura Média (°C)</strong></td>
+                                        <td>22.5</td>
+                                        <td>23.2 <span class="badge bg-warning">+0.7</span></td>
+                                        <td>24.8 <span class="badge bg-danger">+2.3</span></td>
+                                        <td>27.1 <span class="badge bg-danger">+4.6</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Precipitação Anual (mm)</strong></td>
+                                        <td>1.450</td>
+                                        <td>1.380 <span class="badge bg-warning">-5%</span></td>
+                                        <td>1.230 <span class="badge bg-danger">-15%</span></td>
+                                        <td>1.015 <span class="badge bg-danger">-30%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Eventos Extremos/Ano</strong></td>
+                                        <td>23</td>
+                                        <td>31 <span class="badge bg-warning">+35%</span></td>
+                                        <td>48 <span class="badge bg-danger">+109%</span></td>
+                                        <td>72 <span class="badge bg-danger">+213%</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Dias com Temp. > 35°C</strong></td>
+                                        <td>12</td>
+                                        <td>25 <span class="badge bg-warning">+108%</span></td>
+                                        <td>52 <span class="badge bg-danger">+333%</span></td>
+                                        <td>95 <span class="badge bg-danger">+692%</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <h5 class="mt-4">Impactos Projetados</h5>
+                        <div class="row g-3 mt-2">
+                            <div class="col-md-6">
+                                <div class="card border-danger">
+                                    <div class="card-body">
+                                        <h6 class="text-danger"><i class="bi bi-droplet-half"></i> Recursos Hídricos</h6>
+                                        <ul class="small">
+                                            <li>Redução de 30% na disponibilidade hídrica até 2050</li>
+                                            <li>Aumento de períodos de estiagem</li>
+                                            <li>Comprometimento de nascentes</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card border-warning">
+                                    <div class="card-body">
+                                        <h6 class="text-warning"><i class="bi bi-tree"></i> Biodiversidade</h6>
+                                        <ul class="small">
+                                            <li>Perda de 25% de espécies nativas até 2050</li>
+                                            <li>Alteração de ecossistemas</li>
+                                            <li>Expansão de espécies invasoras</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card border-danger">
+                                    <div class="card-body">
+                                        <h6 class="text-danger"><i class="bi bi-people"></i> Saúde Pública</h6>
+                                        <ul class="small">
+                                            <li>Aumento de doenças transmitidas por vetores</li>
+                                            <li>Estresse térmico em populações vulneráveis</li>
+                                            <li>Doenças respiratórias por poluição</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card border-warning">
+                                    <div class="card-body">
+                                        <h6 class="text-warning"><i class="bi bi-house"></i> Infraestrutura</h6>
+                                        <ul class="small">
+                                            <li>Danos a edificações por eventos extremos</li>
+                                            <li>Sobrecarga do sistema de drenagem</li>
+                                            <li>Deterioração acelerada de pavimentos</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="riscos" class="mb-5">
+                    <h2 class="section-title">Mapas de Risco Climático</h2>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5><i class="bi bi-water"></i> Risco de Inundação</h5>
+                                    <div class="map-container" style="height: 250px;">
+                                        <div id="map-inundacao"></div>
+                                    </div>
+                                    <p class="mt-3 small">Áreas de alto risco: 8 | Médio risco: 15</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5><i class="bi bi-thermometer-sun"></i> Ilhas de Calor</h5>
+                                    <div class="map-container" style="height: 250px;">
+                                        <div id="map-calor"></div>
+                                    </div>
+                                    <p class="mt-3 small">Temperatura até 6°C acima da média em áreas críticas</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5><i class="bi bi-exclamation-triangle"></i> Risco de Deslizamento</h5>
+                                    <div class="map-container" style="height: 250px;">
+                                        <div id="map-deslizamento"></div>
+                                    </div>
+                                    <p class="mt-3 small">Áreas de muito alto risco: 5 | Alto risco: 12</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5><i class="bi bi-cloud-slash"></i> Déficit Hídrico</h5>
+                                    <div class="map-container" style="height: 250px;">
+                                        <div id="map-deficit"></div>
+                                    </div>
+                                    <p class="mt-3 small">Áreas com escassez projetada: 6 regiões</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="adaptacao" class="mb-5">
+                    <h2 class="section-title">Adaptação e Mitigação</h2>
+
+                    <div class="info-card">
+                        <h4>Plano Municipal de Adaptação às Mudanças Climáticas</h4>
+                        <p>Estratégias e ações para reduzir vulnerabilidades e aumentar a resiliência do município.</p>
+
+                        <h5 class="mt-4">Eixos de Atuação</h5>
+
+                        <div class="accordion mt-3" id="adaptacaoAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#eixo1">
+                                        1. Infraestrutura Verde e Azul
+                                    </button>
+                                </h2>
+                                <div id="eixo1" class="accordion-collapse collapse show" data-bs-parent="#adaptacaoAccordion">
+                                    <div class="accordion-body">
+                                        <ul class="feature-list">
+                                            <li>Ampliação de áreas verdes urbanas (+20% até 2030)</li>
+                                            <li>Implementação de jardins de chuva e telhados verdes</li>
+                                            <li>Criação de corredores ecológicos</li>
+                                            <li>Recuperação de nascentes e matas ciliares</li>
+                                            <li>Meta: 50m² de área verde por habitante até 2035</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#eixo2">
+                                        2. Gestão de Riscos e Desastres
+                                    </button>
+                                </h2>
+                                <div id="eixo2" class="accordion-collapse collapse" data-bs-parent="#adaptacaoAccordion">
+                                    <div class="accordion-body">
+                                        <ul class="feature-list">
+                                            <li>Sistema de alerta precoce para eventos extremos</li>
+                                            <li>Planos de evacuação e abrigos de emergência</li>
+                                            <li>Obras de contenção em áreas de risco</li>
+                                            <li>Reassentamento de famílias em áreas críticas</li>
+                                            <li>Seguro contra desastres naturais</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#eixo3">
+                                        3. Segurança Hídrica
+                                    </button>
+                                </h2>
+                                <div id="eixo3" class="accordion-collapse collapse" data-bs-parent="#adaptacaoAccordion">
+                                    <div class="accordion-body">
+                                        <ul class="feature-list">
+                                            <li>Diversificação de fontes de captação</li>
+                                            <li>Programa de reúso de água</li>
+                                            <li>Captação e aproveitamento de água de chuva</li>
+                                            <li>Redução de perdas na distribuição (meta: 15%)</li>
+                                            <li>Educação para consumo consciente</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#eixo4">
+                                        4. Mitigação de Emissões
+                                    </button>
+                                </h2>
+                                <div id="eixo4" class="accordion-collapse collapse" data-bs-parent="#adaptacaoAccordion">
+                                    <div class="accordion-body">
+                                        <ul class="feature-list">
+                                            <li>Inventário de emissões de gases de efeito estufa</li>
+                                            <li>Transição para energias renováveis (meta: 50% até 2040)</li>
+                                            <li>Incentivo à mobilidade sustentável</li>
+                                            <li>Eficiência energética em edifícios públicos</li>
+                                            <li>Meta: neutralidade de carbono até 2050</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <a href="#" class="btn btn-primary-custom">Baixar Plano Completo (PDF)</a>
+                            <a href="#" class="btn btn-secondary-custom">Ver Projetos em Andamento</a>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="monitoramento" class="mb-5">
+                    <h2 class="section-title">Monitoramento Climático</h2>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="info-card h-100">
+                                <h5><i class="bi bi-broadcast"></i> Estações Meteorológicas</h5>
+                                <p><strong>6 estações automáticas</strong> distribuídas pelo município</p>
+                                <ul class="feature-list mt-3">
+                                    <li>Dados em tempo real (15 min)</li>
+                                    <li>Temperatura, umidade, precipitação</li>
+                                    <li>Velocidade e direção do vento</li>
+                                    <li>Pressão atmosférica</li>
+                                    <li>Radiação solar</li>
+                                </ul>
+                                <a href="#" class="btn btn-primary-custom mt-3">Acessar Dados em Tempo Real</a>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="info-card h-100">
+                                <h5><i class="bi bi-graph-up"></i> Indicadores de Monitoramento</h5>
+                                <div class="mt-3">
+                                    <h6>Temperatura Atual</h6>
+                                    <div class="progress mb-3" style="height: 25px;">
+                                        <div class="progress-bar bg-warning" style="width: 75%">28.5°C</div>
+                                    </div>
+
+                                    <h6>Precipitação Acumulada (Mês)</h6>
+                                    <div class="progress mb-3" style="height: 25px;">
+                                        <div class="progress-bar bg-info" style="width: 45%">52 mm</div>
+                                    </div>
+
+                                    <h6>Umidade Relativa</h6>
+                                    <div class="progress mb-3" style="height: 25px;">
+                                        <div class="progress-bar bg-success" style="width: 68%">68%</div>
+                                    </div>
+
+                                    <h6>Qualidade do Ar (IQA)</h6>
+                                    <div class="progress" style="height: 25px;">
+                                        <div class="progress-bar bg-success" style="width: 85%">Boa</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="bi bi-globe-americas"></i> SISMAC</h5>
+                    <p>Sistema Municipal de Monitoramento Ambiental de Camaçari</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Links Rápidos</h5>
+                    <ul>
+                        <li><a href="index.html">Início</a></li>
+                        <li><a href="transparencia.html">Transparência</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contato</h5>
+                    <ul>
+                        <li><i class="bi bi-envelope"></i> contato@sismac.gov.br</li>
+                    </ul>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.3);">
+            <div class="text-center">
+                <p>&copy; 2025 SISMAC - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- OpenLayers JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/ol@v8.2.0/dist/ol.js"></script>
+    <script>
+        // Initialize multiple maps for climate change risk visualization
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🗺️ Iniciando mapas do Módulo 5 - Mudanças Climáticas...');
+
+            // Function to create a map
+            function createMap(targetId) {
+                const element = document.getElementById(targetId);
+                if (!element) {
+                    console.error('✗ Elemento #' + targetId + ' não encontrado');
+                    return null;
+                }
+
+                try {
+                    const map = new ol.Map({
+                        target: targetId,
+                        layers: [
+                            new ol.layer.Tile({
+                                source: new ol.source.OSM()
+                            })
+                        ],
+                        view: new ol.View({
+                            center: ol.proj.fromLonLat([-38.324, -12.7]), // Camaçari, BA
+                            zoom: 11
+                        })
+                    });
+
+                    console.log('✓ Mapa ' + targetId + ' criado com sucesso!');
+
+                    // Force render
+                    setTimeout(() => {
+                        map.updateSize();
+                    }, 100);
+
+                    return map;
+                } catch (error) {
+                    console.error('✗ Erro ao criar mapa ' + targetId + ':', error);
+                    return null;
+                }
+            }
+
+            // Create all 4 maps
+            const mapInundacao = createMap('map-inundacao');
+            const mapCalor = createMap('map-calor');
+            const mapDeslizamento = createMap('map-deslizamento');
+            const mapDeficit = createMap('map-deficit');
+
+            // Expose globally if needed
+            window.sismacMapsModulo5 = {
+                inundacao: mapInundacao,
+                calor: mapCalor,
+                deslizamento: mapDeslizamento,
+                deficit: mapDeficit
+            };
+
+            console.log('✓ Todos os mapas do Módulo 5 inicializados!');
+        });
+    </script>
+</body>
+</html>

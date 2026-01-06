@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMAPD - Cadastro Municipal | SISMAC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/custom.css">
+    <style>
+        .cmapd-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .cmapd-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+        .activity-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-right: 15px;
+        }
+        .activity-icon.baixo { background: #d4edda; color: #155724; }
+        .activity-icon.medio { background: #fff3cd; color: #856404; }
+        .activity-icon.alto { background: #f8d7da; color: #721c24; }
+
+        .potential-badge {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .pot-baixo { background: #d4edda; color: #155724; }
+        .pot-medio { background: #fff3cd; color: #856404; }
+        .pot-alto { background: #f8d7da; color: #721c24; }
+
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid var(--primary-color);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e0e0e0;
+            z-index: 0;
+        }
+        .step {
+            background: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+        }
+        .step.active {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: white;
+        }
+        .step.completed {
+            border-color: #28a745;
+            background: #28a745;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="dashboard.html">
+                <i class="bi bi-speedometer2"></i> Dashboard - SISMAC
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="processos.html">
+                            <i class="bi bi-folder"></i> Processos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="licencas.html">
+                            <i class="bi bi-file-earmark-text"></i> Licenças
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="cmapd.html">
+                            <i class="bi bi-clipboard-data"></i> CMAPD
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="mapa.html">
+                            <i class="bi bi-map"></i> Mapa
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-primary ms-2" href="index.html">
+                            <i class="bi bi-house"></i> Site Público
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
+                    <li class="breadcrumb-item active">CMAPD</li>
+                </ol>
+            </nav>
+            <h1><i class="bi bi-clipboard-data"></i> CMAPD - Cadastro Municipal de Atividades Potencialmente Degradadoras</h1>
+            <p class="lead">Gerencie suas atividades e contribuições para a preservação ambiental</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mb-5">
+
+        <!-- Info Box -->
+        <div class="info-box">
+            <h6><i class="bi bi-info-circle"></i> O que é o CMAPD?</h6>
+            <p class="mb-0 small">
+                O Cadastro Municipal de Atividades Potencialmente Degradadoras e da Utilização de Recursos Ambientais (CMAPD)
+                é um instrumento de controle ambiental que registra todas as atividades econômicas que podem causar impacto ao meio ambiente.
+                Empresas cadastradas contribuem com a Taxa de Controle e Fiscalização Ambiental (TCFA).
+            </p>
+        </div>
+
+        <!-- Statistics Row -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <h3 class="text-primary mb-0">5</h3>
+                        <small class="text-muted">Atividades Cadastradas</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <h3 class="text-success mb-0">5</h3>
+                        <small class="text-muted">Regularizadas</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <h3 class="text-info mb-0">R$ 2.450,00</h3>
+                        <small class="text-muted">TCFA Anual</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <h3 class="text-warning mb-0">15/03/2025</h3>
+                        <small class="text-muted">Próximo Vencimento</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions Bar -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <div class="btn-group" role="group">
+                            <button class="btn btn-outline-secondary active">
+                                <i class="bi bi-grid-3x3"></i> Minhas Atividades
+                            </button>
+                            <button class="btn btn-outline-secondary">
+                                <i class="bi bi-receipt"></i> Pagamentos TCFA
+                            </button>
+                            <button class="btn btn-outline-secondary">
+                                <i class="bi bi-graph-up"></i> Relatórios
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <button class="btn btn-outline-secondary">
+                            <i class="bi bi-printer"></i> Imprimir
+                        </button>
+                        <button class="btn btn-primary-custom">
+                            <i class="bi bi-plus-circle"></i> Nova Atividade
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activities List -->
+        <div class="row g-4 mb-4">
+
+            <!-- Activity 1 -->
+            <div class="col-12">
+                <div class="card cmapd-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-start">
+                            <div class="activity-icon baixo">
+                                <i class="bi bi-shop"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div>
+                                        <h5 class="mb-1">Comércio Varejista de Produtos Alimentícios</h5>
+                                        <p class="text-muted mb-0"><strong>Código:</strong> CM-2024-001 | <strong>CNAE:</strong> 47.11-3-02</p>
+                                    </div>
+                                    <span class="potential-badge pot-baixo">Potencial Baixo</span>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <small class="text-muted">Estabelecimento</small>
+                                        <div><strong>Restaurante Sabor & Arte</strong></div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <small class="text-muted">Endereço</small>
+                                        <div>Av. Principal, 123 - Centro</div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <small class="text-muted">TCFA Anual</small>
+                                        <div><strong class="text-success">R$ 350,00</strong></div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <small class="text-muted">Descrição da Atividade:</small>
+                                        <p class="small mb-2">Estabelecimento comercial de preparo e venda de alimentos. Geração de resíduos orgânicos e utilização de recursos hídricos.</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i> Ver Detalhes
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-pencil"></i> Editar
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-info">
+                                        <i class="bi bi-receipt"></i> Emitir TCFA
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-success">
+                                        <i class="bi bi-check-circle"></i> Regular
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 2 -->
+            <div class="col-12">
+                <div class="card cmapd-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-start">
+                            <div class="activity-icon medio">
+                                <i class="bi bi-building"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div>
+                                        <h5 class="mb-1">Indústria de Transformação - Alimentos</h5>
+                                        <p class="text-muted mb-0"><strong>Código:</strong> CM-2024-002 | <strong>CNAE:</strong> 10.91-1-01</p>
+                                    </div>
+                                    <span class="potential-badge pot-medio">Potencial Médio</span>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <small class="text-muted">Estabelecimento</small>
+                                        <div><strong>Padaria Pão Quente Ltda</strong></div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <small class="text-muted">Endereço</small>
+                                        <div>Rua das Indústrias, 456</div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <small class="text-muted">TCFA Anual</small>
+                                        <div><strong class="text-warning">R$ 650,00</strong></div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <small class="text-muted">Descrição da Atividade:</small>
+                                        <p class="small mb-2">Fabricação de produtos de panificação. Emissões atmosféricas de fornos, geração de efluentes e resíduos sólidos.</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i> Ver Detalhes
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-pencil"></i> Editar
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-info">
+                                        <i class="bi bi-receipt"></i> Emitir TCFA
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-success">
+                                        <i class="bi bi-check-circle"></i> Regular
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 3 -->
+            <div class="col-12">
+                <div class="card cmapd-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-start">
+                            <div class="activity-icon alto">
+                                <i class="bi bi-fuel-pump"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div>
+                                        <h5 class="mb-1">Comércio Varejista de Combustíveis</h5>
+                                        <p class="text-muted mb-0"><strong>Código:</strong> CM-2024-003 | <strong>CNAE:</strong> 47.31-8-00</p>
+                                    </div>
+                                    <span class="potential-badge pot-alto">Potencial Alto</span>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <small class="text-muted">Estabelecimento</small>
+                                        <div><strong>Posto de Combustíveis Alpha</strong></div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <small class="text-muted">Endereço</small>
+                                        <div>BR-101, Km 45</div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <small class="text-muted">TCFA Anual</small>
+                                        <div><strong class="text-danger">R$ 1.200,00</strong></div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <small class="text-muted">Descrição da Atividade:</small>
+                                        <p class="small mb-2">Armazenamento e comercialização de combustíveis. Alto potencial poluidor por risco de contaminação de solo e águas subterrâneas.</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i> Ver Detalhes
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-pencil"></i> Editar
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-info">
+                                        <i class="bi bi-receipt"></i> Emitir TCFA
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-success">
+                                        <i class="bi bi-check-circle"></i> Regular
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 4 -->
+            <div class="col-12">
+                <div class="card cmapd-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-start">
+                            <div class="activity-icon baixo">
+                                <i class="bi bi-heart-pulse"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div>
+                                        <h5 class="mb-1">Atividades de Atenção à Saúde Humana</h5>
+                                        <p class="text-muted mb-0"><strong>Código:</strong> CM-2024-004 | <strong>CNAE:</strong> 86.30-5-02</p>
+                                    </div>
+                                    <span class="potential-badge pot-baixo">Potencial Baixo</span>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-4">
+                                        <small class="text-muted">Estabelecimento</small>
+                                        <div><strong>Clínica Médica Bem Estar</strong></div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <small class="text-muted">Endereço</small>
+                                        <div>Av. da Saúde, 789</div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <small class="text-muted">TCFA Anual</small>
+                                        <div><strong class="text-success">R$ 250,00</strong></div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <small class="text-muted">Descrição da Atividade:</small>
+                                        <p class="small mb-2">Prestação de serviços médicos ambulatoriais. Geração de resíduos infectantes que requerem descarte adequado.</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i> Ver Detalhes
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-pencil"></i> Editar
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-info">
+                                        <i class="bi bi-receipt"></i> Emitir TCFA
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-success">
+                                        <i class="bi bi-check-circle"></i> Regular
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Additional Information -->
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0"><i class="bi bi-list-check"></i> Como Cadastrar uma Nova Atividade</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="step-indicator mb-4">
+                            <div class="step completed">1</div>
+                            <div class="step completed">2</div>
+                            <div class="step active">3</div>
+                            <div class="step">4</div>
+                            <div class="step">5</div>
+                        </div>
+
+                        <div class="accordion" id="stepsAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#step1">
+                                        Passo 1: Identificação da Atividade
+                                    </button>
+                                </h2>
+                                <div id="step1" class="accordion-collapse collapse show">
+                                    <div class="accordion-body">
+                                        <p>Informe os dados básicos da atividade econômica:</p>
+                                        <ul>
+                                            <li>Razão social e CNPJ</li>
+                                            <li>Código CNAE da atividade</li>
+                                            <li>Endereço completo do estabelecimento</li>
+                                            <li>Responsável técnico</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#step2">
+                                        Passo 2: Classificação do Potencial Poluidor
+                                    </button>
+                                </h2>
+                                <div id="step2" class="accordion-collapse collapse">
+                                    <div class="accordion-body">
+                                        <p>A atividade será classificada automaticamente quanto ao potencial poluidor:</p>
+                                        <ul>
+                                            <li><strong>Baixo:</strong> Atividades com impacto ambiental reduzido</li>
+                                            <li><strong>Médio:</strong> Atividades com impacto moderado</li>
+                                            <li><strong>Alto:</strong> Atividades com significativo impacto ambiental</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#step3">
+                                        Passo 3: Documentação Necessária
+                                    </button>
+                                </h2>
+                                <div id="step3" class="accordion-collapse collapse">
+                                    <div class="accordion-body">
+                                        <p>Faça upload dos documentos obrigatórios:</p>
+                                        <ul>
+                                            <li>Contrato social ou documento equivalente</li>
+                                            <li>Comprovante de endereço do estabelecimento</li>
+                                            <li>Memorial descritivo da atividade</li>
+                                            <li>Certificado de responsável técnico (quando aplicável)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#step4">
+                                        Passo 4: Cálculo da TCFA
+                                    </button>
+                                </h2>
+                                <div id="step4" class="accordion-collapse collapse">
+                                    <div class="accordion-body">
+                                        <p>O sistema calculará automaticamente o valor da Taxa de Controle e Fiscalização Ambiental (TCFA) com base em:</p>
+                                        <ul>
+                                            <li>Potencial poluidor da atividade</li>
+                                            <li>Porte do empreendimento</li>
+                                            <li>Tabela de valores vigente</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#step5">
+                                        Passo 5: Finalização e Protocolo
+                                    </button>
+                                </h2>
+                                <div id="step5" class="accordion-collapse collapse">
+                                    <div class="accordion-body">
+                                        <p>Após revisão e confirmação:</p>
+                                        <ul>
+                                            <li>Será gerado um número de protocolo</li>
+                                            <li>Você receberá o boleto da TCFA por e-mail</li>
+                                            <li>O cadastro será analisado pela equipe técnica</li>
+                                            <li>Você será notificado sobre a aprovação ou necessidade de complementação</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-white">
+                        <h6 class="mb-0"><i class="bi bi-cash-stack"></i> Resumo TCFA 2025</h6>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-sm mb-0">
+                            <tbody>
+                                <tr>
+                                    <td>CM-2024-001</td>
+                                    <td class="text-end">R$ 350,00</td>
+                                </tr>
+                                <tr>
+                                    <td>CM-2024-002</td>
+                                    <td class="text-end">R$ 650,00</td>
+                                </tr>
+                                <tr>
+                                    <td>CM-2024-003</td>
+                                    <td class="text-end">R$ 1.200,00</td>
+                                </tr>
+                                <tr>
+                                    <td>CM-2024-004</td>
+                                    <td class="text-end">R$ 250,00</td>
+                                </tr>
+                                <tr class="table-light">
+                                    <td><strong>Total Anual</strong></td>
+                                    <td class="text-end"><strong>R$ 2.450,00</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="text-center mt-3">
+                            <button class="btn btn-success btn-sm w-100">
+                                <i class="bi bi-credit-card"></i> Gerar Boleto TCFA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white">
+                        <h6 class="mb-0"><i class="bi bi-book"></i> Base Legal</h6>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled small mb-0">
+                            <li class="mb-2">
+                                <i class="bi bi-file-earmark-text text-primary"></i>
+                                Lei Municipal nº 001/2024
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-file-earmark-text text-primary"></i>
+                                Decreto nº 045/2024
+                            </li>
+                            <li class="mb-2">
+                                <i class="bi bi-file-earmark-text text-primary"></i>
+                                Instrução Normativa 12/2024
+                            </li>
+                            <li>
+                                <i class="bi bi-file-earmark-text text-primary"></i>
+                                Resolução CONAMA 237/97
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-5">
+        <div class="container">
+            <div class="text-center">
+                <p>&copy; 2025 SISMAC - Sistema Municipal de Monitoramento Ambiental de Camaçari</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
